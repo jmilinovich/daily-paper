@@ -9,5 +9,8 @@
   "dependencies": {
     "@chenglou/pretext": "^0.0.3",
     "vite": "^8.0.3"
+  },
+  "devDependencies": {
+    "puppeteer": "^24.40.0"
   }
 }

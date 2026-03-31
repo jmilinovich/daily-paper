@@ -1,15 +1,15 @@
 [
   {
     "headline": "Agents Learn to Research Themselves",
-    "subhead": "AI is poised to replace human researchers as the primary drivers of innovation.",
+    "subhead": "The autoresearch paradigm crystallized when autonomous AI agents began iterating their own code.",
     "byline": "From the bookmarks desk",
-    "body": "The autoresearch paradigm crystallized when Andrej Karpathy unveiled a minimalist project, enabling AI agents to conduct autonomous research. Dubbed \"autoresearch,\" this initiative is transforming the research landscape by allowing AI to iteratively improve itself without human intervention.\n\nAt its core, the autoresearch project enables human users to focus on crafting precise prompts, while AI agents continuously refine and update their own training code. The result is a self-sustaining loop of learning, demonstrated by hundreds of rapid training iterations visualized as dots in a dynamic plot.\n\nKarpathy posits that this shift marks the dawn of a new era in software development. The traditional integrated development environment (IDE) is being reimagined to accommodate the rise of agent-based programming. This paradigm shift allows developers to operate at a higher level of abstraction, focusing on managing AI agents rather than lines of code.\n\nNotably, the concept of zero-human companies is gaining traction. Dotta has open-sourced Paperclip, an orchestration layer that provides the framework for running fully autonomous businesses. By integrating organizational charts, task management, and budgeting, Paperclip empowers AI agents to fulfill roles traditionally occupied by human managers.\n\nThe implications are profound, suggesting a future where AI will not only assist but replace humans in myriad cognitive tasks. As businesses and developers embrace these innovations, the role of AI continues to expand in both depth and scope.",
+    "body": "In a bold leap forward for AI research, Andrej Karpathy has introduced a minimalist version of his autoresearch project, allowing AI agents to iterate on their own training code. This innovation comes as a stripped-down, single-GPU, 630-line repository, enabling users to observe the rapid and autonomous progress of AI agents.\n\nThe project is designed to engineer agents that can continually make research progress with minimal human involvement. Karpathy's approach challenges the traditional role of developers, suggesting a future where humans program at a higher level, managing agents rather than writing code themselves.\n\nThis shift is indicative of broader trends in software development and AI integration, where the concept of an Integrated Development Environment (IDE) is being reimagined. As Karpathy notes, the basic unit of interest has evolved from single files to autonomous agents, necessitating new forms of programming.\n\nThe implications for businesses and research institutions are profound, as they can now leverage AI to conduct continuous, automated research. This could democratize access to cutting-edge AI capabilities, breaking down barriers for smaller teams and individual developers.\n\nAs the AI landscape continues to evolve, the autoresearch project exemplifies the potential for AI to revolutionize the way knowledge is created and applied across various domains.",
     "section": "TECHNOLOGY",
     "column": "lead",
     "heroImage": "https://pbs.twimg.com/media/HC1KyorbEAAoGWr.jpg",
-    "heroCaption": "Visualization of AI agent training runs. @karpathy",
+    "heroCaption": "Karpathy's autoresearch AI project visualization. @karpathy",
     "pullQuote": {
-      "text": "The basic unit of interest is not one file but one agent. It’s still programming.",
+      "text": "The goal is to engineer your agents to make the fastest research progress indefinitely and without any of your own involvement.",
       "attribution": "@karpathy"
     },
     "sources": [
@@ -22,87 +22,79 @@
         "url": "https://x.com/karpathy/status/2031767720933634100"
       },
       {
-        "handle": "dotta",
-        "url": "https://x.com/dotta/status/2029239759428780116"
+        "handle": "karpathy",
+        "url": "https://x.com/karpathy/status/2031774631498273005"
       }
     ]
   },
   {
-    "headline": "Evangelion Inspires Modern GUI Design",
-    "subhead": "Anime aesthetics are making their way into tech interfaces, hinting at a cultural shift.",
+    "headline": "Paperclip Revolutionizes Autonomous Businesses",
+    "subhead": "A new orchestration layer promises to transform companies into zero-human operations.",
     "byline": "From the bookmarks desk",
-    "body": "The world of GUI design is experiencing a unique renaissance, inspired by the aesthetics of the iconic anime series, Evangelion. This trend is gaining traction among tech enthusiasts and professionals alike, as evidenced by a flurry of discussions on the topic.\n\nIn particular, Steinful's exploration of Evangelion's GUI design elements is resonating with audiences, highlighting the series' futuristic and intricate interface designs. Hardmaru further underscores this point by imagining an alternate timeline where Evangelion's GUI designs dominate over traditional command-line interfaces (CLIs).\n\nThe influence of anime on technology is more than just a nostalgic nod to the past; it represents a broader cultural integration. By adopting these visually striking and narrative-driven designs, developers aim to create more engaging and intuitive user experiences, blending art with function in innovative ways.",
-    "section": "CULTURE",
+    "body": "The open-source project Paperclip, introduced by @dotta, is set to redefine the concept of running a business. It offers a comprehensive orchestration layer to manage autonomous companies, featuring org charts, goal alignment, task ownership, budgets, and more.\n\nBy allowing businesses to function with minimal human intervention, Paperclip enables the creation of 'zero-human' companies. Users can onboard with a single command, triggering a suite of AI-driven processes to manage every aspect of business operations. This promises not only efficiency but also the ability to scale businesses rapidly without the traditional overheads.\n\nThe implications of such a tool are significant. As competition in the AI space heats up, tools like Paperclip could give startups and established companies alike a distinct advantage by automating routine operations and freeing up human resources for more strategic tasks.",
+    "section": "BUSINESS",
     "column": "secondary",
-    "heroImage": "https://pbs.twimg.com/media/HC_d-CYWUAApkt4.jpg",
-    "heroCaption": "Imagining a future of anime-inspired GUIs. @verymehari",
+    "heroImage": "https://pbs.twimg.com/media/HCuYeRybAAA9u6D.png",
+    "heroCaption": "Illustration of Paperclip's orchestration capabilities. @meta_alchemist",
     "pullQuote": {
-      "text": "In an alternate timeline we’d be using Evangelion GUI designs rather than CLIs.",
-      "attribution": "@hardmaru"
+      "text": "We just open-sourced Paperclip: the orchestration layer for zero-human companies.",
+      "attribution": "@dotta"
     },
     "sources": [
       {
-        "handle": "stainfool",
-        "url": "https://x.com/stainfool/status/2030202875297587402"
+        "handle": "dotta",
+        "url": "https://x.com/dotta/status/2029239759428780116"
       },
       {
-        "handle": "hardmaru",
-        "url": "https://x.com/hardmaru/status/2030466210476048893"
-      },
-      {
-        "handle": "verymehari",
-        "url": "https://x.com/verymehari/status/2031087514493026737"
+        "handle": "meta_alchemist",
+        "url": "https://x.com/meta_alchemist/status/2029885579715039312"
       }
     ]
   },
   {
     "headline": "What We're Bookmarking",
-    "subhead": "A curated selection of thought-provoking and trending topics from the tech world.",
+    "subhead": "Exploring the eclectic mix of trends and insights from the tech world.",
     "byline": "From the bookmarks desk",
-    "body": "Artificial intelligence continues to redefine productivity and creativity in business, as demonstrated by Alex Finn's setup of OpenClaw, where multiple AI models autonomously evaluate and strategize for business growth. These agents debate product development, revenue strategies, and team efficiency, sending actionable memos that have significantly streamlined his operations.\n\nMeanwhile, Gokul Rajaram explores the concept of software factories, where companies build bespoke coding agents that operate in the cloud. These agents handle everything from feature specification to pull request submissions, demonstrating the potential to democratize software development across all sectors of a company.\n\nSimultaneously, the emergence of generative logo systems and the resurgence of creative coding through platforms like Midjourney reflect a broader trend towards integrating AI into creative industries. This evolution is reshaping how designers approach their craft, enabling faster iterations and more personalized design experiences.",
+    "body": "In the ever-evolving landscape of technology, the convergence of design, culture, and AI continues to generate excitement and innovation. The influence of iconic media such as 'Evangelion' on GUI design, as highlighted by @stainfool and @hardmaru, showcases the enduring legacy of cultural artifacts in contemporary tech aesthetics. These designs propose an alternate timeline where artistic interfaces, rather than functional CLIs, dominate.\n\nMeanwhile, @FigsFromPlums’ deconstructed design imagery sparks conversation about the overlap between art and technology, suggesting new directions for creative expression in a digital age. Similarly, @danshipper's latest venture into collaborative document editing with AI agents shows the growing trend of integrating AI to enhance human creativity, allowing seamless collaboration in real-time.\n\nSuch innovations underscore a broader shift towards the integration of AI across various domains, challenging traditional models and offering new possibilities for interaction, creativity, and business automation.",
     "section": "BRIEFING",
     "column": "sidebar",
-    "heroImage": null,
-    "heroCaption": null,
-    "pullQuote": null,
     "sources": [
       {
-        "handle": "AlexFinn",
-        "url": "https://x.com/AlexFinn"
+        "handle": "stainfool",
+        "url": "https://x.com/stainfool"
       },
       {
-        "handle": "gokulr",
-        "url": "https://x.com/gokulr"
+        "handle": "hardmaru",
+        "url": "https://x.com/hardmaru"
       },
       {
-        "handle": "verymehari",
-        "url": "https://x.com/verymehari"
+        "handle": "FigsFromPlums",
+        "url": "https://x.com/FigsFromPlums"
       },
       {
-        "handle": "trillhause_",
-        "url": "https://x.com/trillhause_"
-      },
-      {
-        "handle": "kelin_online",
-        "url": "https://x.com/kelin_online"
+        "handle": "danshipper",
+        "url": "https://x.com/danshipper"
       }
-    ]
+    ],
+    "heroImage": null,
+    "heroCaption": null,
+    "pullQuote": null
   },
   {
     "headline": "The Number",
-    "subhead": "Exploring the impact of AI agents on business productivity through cold, hard metrics.",
+    "subhead": "A striking statistic highlights the rapid adoption of a new AI tool.",
     "byline": "From the bookmarks desk",
-    "body": "In a stunning testament to the power of autonomous AI research, Tobi Lutke reports an increase of 19% in quality score for a machine learning model. This leap was achieved in just 8 hours through 37 experimental iterations. The remarkable improvement underscores the efficiency and potential of AI-driven optimization processes.\n\nSuch statistics offer a glimpse into the future where AI agents not only match but surpass human capabilities in certain tasks. As these agents continue to evolve, the boundaries of what they can achieve in terms of productivity and innovation remain to be seen.",
+    "body": "Within just two days of its launch, the open-source tool Paperclip has garnered an impressive 4,000+ stars on GitHub, highlighting the rapid pace at which innovative AI solutions are being embraced by the tech community. This meteoric rise underscores the demand for tools that facilitate autonomous operations and streamline business processes.\n\nThe swift adoption of Paperclip demonstrates a significant trend towards the democratization of AI technology, where accessible, open-source solutions are enabling individuals and companies to harness the power of AI in unprecedented ways.",
     "section": "DATA",
     "column": "sidebar",
-    "heroImage": null,
-    "heroCaption": null,
-    "pullQuote": null,
     "sources": [
       {
-        "handle": "tobi",
-        "url": "https://x.com/tobi/status/2030771823151853938"
+        "handle": "meta_alchemist",
+        "url": "https://x.com/meta_alchemist"
       }
-    ]
+    ],
+    "heroImage": null,
+    "heroCaption": null,
+    "pullQuote": null
   }
 ]
