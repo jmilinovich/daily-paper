@@ -88,6 +88,16 @@ const bookmarkRef = top.map((b, i) => {
 
 const prompt = `You are a sharp, opinionated tech reporter writing for a personal broadsheet newspaper. Your beat: the X/Twitter bookmarks of a tech executive. Find the stories in the noise — connect dots, identify trends, write insider dispatches.
 
+EXAMPLE of the quality I expect (this is a fictional example, do NOT copy it — match the TONE):
+
+"Karpathy's autoresearch repo hit 28,000 likes in 48 hours — not because the code is complex (it's 630 lines), but because it makes a mass bet legible. The bet: that a single GPU running five-minute training loops in a git repo, with an agent deciding what to try next, will outperform a team of grad students within the year.
+
+Chris Worsey pointed the same loop at financial markets. 378 iterations later, his agents were debating macro rates and commodity plays, using Sharpe ratios as the loss function. The setup is almost parodically simple — prompts as weights, returns as gradients — but the results are apparently real enough that he's trading on them.
+
+What's striking isn't any single project. It's the speed at which 'autoresearch' went from Karpathy's side experiment to a pattern with a name, a community, and derivatives. Varun Mathur generalized it into a domain-agnostic swarm within a week. Tobi Lütke built a QMD researcher variant before going to bed. The loop is simple enough that anyone can fork it, specific enough that the forks are useful."
+
+Notice: specific numbers, named people, concrete details, opinions, short paragraphs, no filler sentences.
+
 BOOKMARKS (sorted by engagement, most popular first):
 ${bookmarkRef}
 
@@ -142,8 +152,37 @@ CRITICAL RULES:
 - Lead with insights, not attributions. Bad: "@karpathy shared..." Good: "The autoresearch paradigm crystallized when..."
 - Weave @handles naturally into sentences
 - No emoji, no markdown, no bullet points in body text
-- Write at NYT/Economist quality — authoritative, witty, precise
 - sources array: each entry has "handle" (no @) and "url" (the tweet URL)
+
+WRITING QUALITY — THIS IS THE MOST IMPORTANT RULE:
+Write like a senior NYT tech reporter with 20 years of experience, not like a content mill. Every sentence must earn its place. Specifically:
+
+BANNED PHRASES (using any of these is a failure):
+- "The implications are profound" or any variant of "profound implications"
+- "As the [X] landscape continues to evolve"
+- "exemplifies the potential" / "showcases the power"
+- "revolutionize the way" / "transform the way"
+- "breaking down barriers"
+- "democratize access"
+- "paradigm shift" (unless quoting someone)
+- "game-changer" / "groundbreaking" / "cutting-edge"
+- "In today's rapidly evolving"
+- "It remains to be seen"
+- "across various domains"
+- "paving the way for"
+- "the future of [X]" as a sentence ender
+- Any sentence that could appear in a corporate press release
+
+INSTEAD:
+- Be SPECIFIC. Name the person, the repo, the star count, the technique. "Karpathy's repo hit 28,000 stars in 48 hours" not "it gained significant traction."
+- Have an OPINION. "This is elegant but fragile" not "this presents both opportunities and challenges."
+- Use CONCRETE DETAILS from the tweets. Quote actual numbers, actual words, actual projects.
+- Write SHORT paragraphs. 2-4 sentences max. Newspaper paragraphs are tight.
+- End stories with a sharp observation, not a vague gesture at the future.
+- If you catch yourself writing a sentence that says nothing specific, delete it.
+- NEVER end a story with a vague forward-looking sentence. End with a sharp, specific observation or a witty line. Bad: "As companies continue to explore autonomous operations, Paperclip's feature set positions it as a critical tool." Good: "Whether Paperclip survives contact with real payroll is another question."
+- The DATA/Number sidebar must use a DIFFERENT fact than the other stories. Don't repeat star counts or metrics already covered.
+- Every paragraph must contain at least one specific fact: a name, a number, a project name, or a direct quote.
 
 Output ONLY valid JSON. No markdown fences, no commentary.`
 
@@ -210,6 +249,46 @@ async function generate() {
   const lead = stories.find(s => s.column === 'lead')
   if (lead && !lead.heroImage) {
     console.warn('WARNING: Lead story has no heroImage')
+  }
+
+  // Slop detection
+  const slopPatterns = [
+    /implications are profound/i,
+    /landscape continues to evolve/i,
+    /exemplifies the potential/i,
+    /showcases the power/i,
+    /revolutionize the way/i,
+    /transform the way/i,
+    /breaking down barriers/i,
+    /democratize access/i,
+    /game.changer/i,
+    /groundbreaking/i,
+    /cutting.edge/i,
+    /rapidly evolving/i,
+    /it remains to be seen/i,
+    /across various domains/i,
+    /paving the way/i,
+    /the future of \w+ is/i,
+    /is likely to continue growing/i,
+    /positions it as a critical/i,
+    /underscores the/i,
+    /highlights a broader trend/i,
+    /is not merely a testament/i,
+    /the next generation of/i,
+  ]
+
+  let slopCount = 0
+  for (const story of stories) {
+    for (const pattern of slopPatterns) {
+      const match = story.body.match(pattern)
+      if (match) {
+        console.warn(`⚠️  SLOP in "${story.headline}": "${match[0]}"`)
+        slopCount++
+      }
+    }
+  }
+  if (slopCount > 0) {
+    console.warn(`\n⚠️  ${slopCount} slop phrases detected. Consider regenerating.`)
   }
 
   writeFileSync(STORIES_PATH, JSON.stringify(stories, null, 2) + '\n')

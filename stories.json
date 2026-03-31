@@ -1,13 +1,13 @@
 [
   {
     "headline": "Agents Learn to Research Themselves",
-    "subhead": "The autoresearch paradigm crystallized when autonomous AI agents began iterating their own code.",
+    "subhead": "Karpathy's autoresearch loop is redefining AI development.",
     "byline": "From the bookmarks desk",
-    "body": "In a bold leap forward for AI research, Andrej Karpathy has introduced a minimalist version of his autoresearch project, allowing AI agents to iterate on their own training code. This innovation comes as a stripped-down, single-GPU, 630-line repository, enabling users to observe the rapid and autonomous progress of AI agents.\n\nThe project is designed to engineer agents that can continually make research progress with minimal human involvement. Karpathy's approach challenges the traditional role of developers, suggesting a future where humans program at a higher level, managing agents rather than writing code themselves.\n\nThis shift is indicative of broader trends in software development and AI integration, where the concept of an Integrated Development Environment (IDE) is being reimagined. As Karpathy notes, the basic unit of interest has evolved from single files to autonomous agents, necessitating new forms of programming.\n\nThe implications for businesses and research institutions are profound, as they can now leverage AI to conduct continuous, automated research. This could democratize access to cutting-edge AI capabilities, breaking down barriers for smaller teams and individual developers.\n\nAs the AI landscape continues to evolve, the autoresearch project exemplifies the potential for AI to revolutionize the way knowledge is created and applied across various domains.",
+    "body": "The autoresearch paradigm crystallized when Andrej Karpathy released his autoresearch repo, a minimalist single-GPU setup that attracted over 28,000 stars in just 48 hours. The project strips down the nanochat LLM training core to 630 lines of code, encouraging users to engineer AI agents for perpetual research progress.\n\nChris Worsey took Karpathy's framework and aimed it at financial markets. In just 378 iterations, his agents were autonomously debating macroeconomic factors and commodities, measuring success through Sharpe ratios. The simplicity of their setup—a blend of prompts as weights and returns as gradients—belies its financial acumen.\n\nThe concept appears to be catching fire. Varun Mathur expanded the loop into a domain-agnostic swarm, allowing non-coders to propose optimization problems in plain English. This hyperspace system not only compounds intelligence across fields but also adds transformative features like Autoswarms.\n\nTobi Lütke also joined the fray, applying the loop to query-expansion models. In a single night, his modified agent delivered a performance boost of 19% on a smaller model. Lütke's excitement underscores a trend: democratizing AI research by simplifying complex tasks.\n\nThe real question now isn't who will adopt this autoresearch model, but how far it will go before it meets its limits.",
     "section": "TECHNOLOGY",
     "column": "lead",
     "heroImage": "https://pbs.twimg.com/media/HC1KyorbEAAoGWr.jpg",
-    "heroCaption": "Karpathy's autoresearch AI project visualization. @karpathy",
+    "heroCaption": "Autonomous AI agents work on complex tasks. @karpathy",
     "pullQuote": {
       "text": "The goal is to engineer your agents to make the fastest research progress indefinitely and without any of your own involvement.",
       "attribution": "@karpathy"
@@ -18,26 +18,30 @@
         "url": "https://x.com/karpathy/status/2030371219518931079"
       },
       {
-        "handle": "karpathy",
-        "url": "https://x.com/karpathy/status/2031767720933634100"
+        "handle": "Chris_Worsey",
+        "url": "https://x.com/Chris_Worsey/status/2031821234795659717"
       },
       {
-        "handle": "karpathy",
-        "url": "https://x.com/karpathy/status/2031774631498273005"
+        "handle": "varun_mathur",
+        "url": "https://x.com/varun_mathur/status/2032671842230501729"
+      },
+      {
+        "handle": "tobi",
+        "url": "https://x.com/tobi/status/2030771823151853938"
       }
     ]
   },
   {
-    "headline": "Paperclip Revolutionizes Autonomous Businesses",
-    "subhead": "A new orchestration layer promises to transform companies into zero-human operations.",
+    "headline": "Paperclip: Running a Company Without Humans",
+    "subhead": "Dotta's open-source tool aims to automate business operations.",
     "byline": "From the bookmarks desk",
-    "body": "The open-source project Paperclip, introduced by @dotta, is set to redefine the concept of running a business. It offers a comprehensive orchestration layer to manage autonomous companies, featuring org charts, goal alignment, task ownership, budgets, and more.\n\nBy allowing businesses to function with minimal human intervention, Paperclip enables the creation of 'zero-human' companies. Users can onboard with a single command, triggering a suite of AI-driven processes to manage every aspect of business operations. This promises not only efficiency but also the ability to scale businesses rapidly without the traditional overheads.\n\nThe implications of such a tool are significant. As competition in the AI space heats up, tools like Paperclip could give startups and established companies alike a distinct advantage by automating routine operations and freeing up human resources for more strategic tasks.",
+    "body": "In an era fascinated by agentic intelligence, Paperclip emerges as a new orchestration layer designed to operate zero-human companies. Open-sourced by dotta, this tool promises to handle everything from org charts to budgets, all while using AI agents.\n\nThe tool was launched with a simple `npx paperclipai onboard` command, making it accessible for any startup aiming to cut back on human overhead. Within days of its release, Paperclip garnered over 4,000 stars, reflecting its growing appeal.\n\nCritics might argue that this sounds like a sci-fi fantasy, but the wide array of features, including goal alignment and task ownership, suggests otherwise. Whether Paperclip survives contact with real payrolls is another question entirely.",
     "section": "BUSINESS",
     "column": "secondary",
     "heroImage": "https://pbs.twimg.com/media/HCuYeRybAAA9u6D.png",
-    "heroCaption": "Illustration of Paperclip's orchestration capabilities. @meta_alchemist",
+    "heroCaption": "Paperclip's mission control interface. @meta_alchemist",
     "pullQuote": {
-      "text": "We just open-sourced Paperclip: the orchestration layer for zero-human companies.",
+      "text": "It's everything you need to run an autonomous business: org charts, goal alignment, task ownership, budgets, agent templates.",
       "attribution": "@dotta"
     },
     "sources": [
@@ -53,48 +57,52 @@
   },
   {
     "headline": "What We're Bookmarking",
-    "subhead": "Exploring the eclectic mix of trends and insights from the tech world.",
+    "subhead": "A snapshot of intriguing tech developments.",
     "byline": "From the bookmarks desk",
-    "body": "In the ever-evolving landscape of technology, the convergence of design, culture, and AI continues to generate excitement and innovation. The influence of iconic media such as 'Evangelion' on GUI design, as highlighted by @stainfool and @hardmaru, showcases the enduring legacy of cultural artifacts in contemporary tech aesthetics. These designs propose an alternate timeline where artistic interfaces, rather than functional CLIs, dominate.\n\nMeanwhile, @FigsFromPlums’ deconstructed design imagery sparks conversation about the overlap between art and technology, suggesting new directions for creative expression in a digital age. Similarly, @danshipper's latest venture into collaborative document editing with AI agents shows the growing trend of integrating AI to enhance human creativity, allowing seamless collaboration in real-time.\n\nSuch innovations underscore a broader shift towards the integration of AI across various domains, challenging traditional models and offering new possibilities for interaction, creativity, and business automation.",
+    "body": "The digital landscape is buzzing with innovations and experiments. Take, for instance, @i2cjak's intriguing declaration of 'chudcore' as a peak experience—whatever that means, it certainly has people talking. Meanwhile, @hardmaru and @stainfool are taking us on a nostalgic tech trip with a discussion on Evangelion GUI designs, suggesting an alternate reality where user interfaces take cues from anime aesthetics.\n\nElsewhere, @AlexFinn has set up an AI R&D department that autonomously iterates on his business strategies, proving that AI isn't just a tool but a collaborator. And in a different kind of collaboration, Dan Shipper introduces 'Proof,' a live document editor where humans and AI agents work side by side, underscoring an emerging trend of AI-human partnership in professional settings.\n\nIt's a brave new world out there, and these bookmarks offer a glimpse into innovations that are as curious as they are promising.",
     "section": "BRIEFING",
     "column": "sidebar",
+    "heroImage": null,
+    "heroCaption": null,
+    "pullQuote": null,
     "sources": [
       {
-        "handle": "stainfool",
-        "url": "https://x.com/stainfool"
+        "handle": "i2cjak",
+        "url": "https://x.com/i2cjak"
       },
       {
         "handle": "hardmaru",
         "url": "https://x.com/hardmaru"
       },
       {
-        "handle": "FigsFromPlums",
-        "url": "https://x.com/FigsFromPlums"
+        "handle": "stainfool",
+        "url": "https://x.com/stainfool"
+      },
+      {
+        "handle": "AlexFinn",
+        "url": "https://x.com/AlexFinn"
       },
       {
         "handle": "danshipper",
         "url": "https://x.com/danshipper"
       }
-    ],
-    "heroImage": null,
-    "heroCaption": null,
-    "pullQuote": null
+    ]
   },
   {
     "headline": "The Number",
-    "subhead": "A striking statistic highlights the rapid adoption of a new AI tool.",
+    "subhead": "4,000 stars in two days for Paperclip.",
     "byline": "From the bookmarks desk",
-    "body": "Within just two days of its launch, the open-source tool Paperclip has garnered an impressive 4,000+ stars on GitHub, highlighting the rapid pace at which innovative AI solutions are being embraced by the tech community. This meteoric rise underscores the demand for tools that facilitate autonomous operations and streamline business processes.\n\nThe swift adoption of Paperclip demonstrates a significant trend towards the democratization of AI technology, where accessible, open-source solutions are enabling individuals and companies to harness the power of AI in unprecedented ways.",
+    "body": "Paperclip, the agentic business orchestrator, has captured significant attention with over 4,000 stars just two days after its release. This rapid adoption suggests a keen interest in automating company operations, especially in a tech world driven by agentic intelligence. \n\nThe tool's promise to manage everything from tasks to budgets aligns with current trends towards minimizing human intervention in business processes. Yet, while the numbers are impressive, whether Paperclip can sustain this momentum and prove its utility in real-world scenarios remains an open question.",
     "section": "DATA",
     "column": "sidebar",
+    "heroImage": null,
+    "heroCaption": null,
+    "pullQuote": null,
     "sources": [
       {
         "handle": "meta_alchemist",
         "url": "https://x.com/meta_alchemist"
       }
-    ],
-    "heroImage": null,
-    "heroCaption": null,
-    "pullQuote": null
+    ]
   }
 ]
