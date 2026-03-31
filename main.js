@@ -230,26 +230,23 @@ function buildStory(story) {
   const config = FONTS[story.column] || FONTS.sidebar
 
   if (story.column === 'sidebar') {
-    // Sidebar: single-column body with inline embeds
+    // Sidebar: single-column body, then embeds in a compact grid
     const paragraphs = story.body.split('\n\n').map(p => p.trim()).filter(Boolean)
-    const embedsByPara = {}
-    for (const emb of embeds) {
-      const key = emb.afterParagraph ?? 0
-      if (!embedsByPara[key]) embedsByPara[key] = []
-      embedsByPara[key].push(emb)
-    }
 
     for (let pi = 0; pi < paragraphs.length; pi++) {
       const p = el('p', `pretext-justified ${config.cssClass}`)
       if (pi > 0) p.style.textIndent = '1.5em'
       p.textContent = paragraphs[pi]
       article.appendChild(p)
+    }
 
-      if (embedsByPara[pi]) {
-        for (const emb of embedsByPara[pi]) {
-          article.appendChild(buildEmbed(emb))
-        }
+    // All sidebar embeds in a compact grid below text
+    if (embeds.length > 0) {
+      const grid = el('div', 'sidebar-embed-grid')
+      for (const emb of embeds) {
+        grid.appendChild(buildEmbed(emb))
       }
+      article.appendChild(grid)
     }
     return { article, bodyEl: null }
   }
