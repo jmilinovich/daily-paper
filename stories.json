@@ -1,48 +1,83 @@
 [
   {
-    "headline": "Pretext Shatters 30-Year Browser Assumption",
-    "subhead": "Cheng Lou's pure TypeScript library measures text without the DOM — and the community lost its mind",
-    "byline": "From the research desk",
-    "body": "In what may be the most significant foundational contribution to web UI engineering in years, Cheng Lou — the mind behind React's animation system, ReasonML, ReScript, and most recently an engineer at Midjourney — has open-sourced Pretext, a 15KB pure TypeScript library that calculates multiline text height without ever touching the DOM.\n\nThe library hit 22,900 GitHub stars in three days, surpassing Cheng Lou's own react-motion. On Hacker News, the thread accumulated hundreds of comments. The reaction on X was electric.\n\nThe core insight is deceptively simple: instead of rendering text to the page and then measuring it (the standard approach since the birth of the web), Pretext uses the browser's canvas.measureText() API to query the font engine directly, caches the results, then performs pure arithmetic to predict line breaks and paragraph height. The hot path runs at 0.09 milliseconds for 500 texts.\n\nBut the real magic is what this unlocks. CSS has no property that says 'find the narrowest width that produces exactly three lines.' Pretext's walkLineRanges() does exactly that, binary-searching for the tightest width with zero DOM reads. Chat bubble shrinkwrap. Virtual list height prediction. Server-side layout computation. These are problems the web has punted on for three decades.\n\nThe development methodology is itself a story. Lou used Claude Code and OpenAI's Codex in verification loops against actual browser rendering as ground truth, iterating over weeks across massive corpora — the full text of The Great Gatsby, plus Thai, Chinese, Korean, Japanese, and Arabic datasets. Claude is listed as a contributor on the GitHub repo.\n\nCritics note that for simple ASCII text, simpler libraries like uWrap.js can be significantly faster. Lou himself acknowledged the '500x speedup' comparison is unfair — it contrasts cached computation against cold DOM measurements. But proponents argue the comprehensive language support isn't optional decoration: emoji, soft hyphens, bidirectional text, and CJK characters are foundational rules, not edge cases you bolt on later.\n\nWithin 48 hours of the announcement, the community had built newspaper layout engines, Knuth-Plass paragraph justification, dragons that fly through text breathing fire, and an app that requires you to hold your phone perfectly level or the letters fall off the screen. The creative explosion suggests Pretext has tapped into something deeper than a performance optimization — it has given developers a new primitive for thinking about text as a mathematical object rather than a rendering side-effect.",
-    "section": "TECHNOLOGY",
+    "headline": "The Rise of Autonomous Research",
+    "subhead": "AI agents are taking the lead in research and innovation",
+    "byline": "From the bookmarks desk",
+    "body": "The autoresearch paradigm, first packaged by Andrej Karpathy and quickly generalized by @varun_mathur into a domain-agnostic swarm, has ignited a revolution in how research is conducted. Karpathy's project allows AI agents to iterate on code and prompts independently, turning human researchers into managers of autonomous systems. As @tobi demonstrated, even non-researchers can achieve significant gains by leveraging these systems to optimize models overnight.\n\n@Chris_Worsey applied this loop to financial markets, where AI agents debate and refine investment strategies, adapting themselves through a process akin to natural selection. Meanwhile, @AlexFinn has created an autonomous R&D department that continuously refines business strategies. This shift from human-driven to agent-driven research challenges the traditional notion of innovation, placing AI at the helm of discovery.\n\nDespite the excitement, this trend raises profound questions about the future of human roles in innovation. As AI assumes more responsibility, experts like @TukiFromKL note the irony: those who once taught coding are now advising us to manage rather than create. The implications of this shift are vast, turning the IDE of the future into a command center for managing AI.\n\nIn this new era, @karpathy suggests, organizations will need to adapt to become more legible and controllable, akin to managing an orchestra of agents. The ability to 'fork' agentic organizations could democratize innovation, allowing anyone to pilot new ideas at scale.",
+    "section": "AI",
     "column": "lead",
-    "image": "/img/lead.png",
-    "imageCaption": "Text liberated from the DOM: Pretext reimagines how browsers understand typography."
+    "sources": [
+      "@karpathy",
+      "@varun_mathur",
+      "@tobi",
+      "@Chris_Worsey",
+      "@AlexFinn",
+      "@TukiFromKL"
+    ]
   },
   {
-    "headline": "The Situational Awareness Gap",
-    "subhead": "Most people still don't see what's coming",
-    "byline": "Editorial Board",
-    "body": "There are perhaps a few hundred people who truly understand the trajectory we are on with artificial intelligence. They are concentrated in San Francisco, in the AI labs, and in a handful of research institutions around the world. They have been called crazy, been proven right, and are now building systems that will reshape everything.\n\nThe trendlines are not subtle. From GPT-2's semi-coherent sentences to GPT-4's ability to ace college exams — that was four years. The same magnitude of jump is projected again by 2027. Not through breakthroughs, but through straight lines on a graph: more compute, better algorithms, smarter 'unhobbling' of latent capabilities.\n\nWhat makes this moment different is that the machines are approaching the ability to do the work of AI researchers themselves. When that happens, the feedback loop accelerates beyond any historical precedent. The question is no longer whether artificial general intelligence arrives, but whether we will be ready for it when it does.\n\nThe gap between those who see this and those who don't is the defining fault line of our era.",
-    "section": "EDITORIAL",
+    "headline": "Designing the Future",
+    "subhead": "AI meets art in a creative confluence",
+    "byline": "From the bookmarks desk",
+    "body": "The intersection of design and AI is producing a creative renaissance. From @stainfool and @hardmaru's exploration of Evangelion-inspired GUIs to @pritopian's ambitious graphic design dataset, a new wave of AI-assisted artistry is emerging. This dataset, an order of magnitude larger than previous collections, promises to transform how we generate and interact with digital art.\n\nAs @jackbutcher shares his open-sourced writing voice, it becomes increasingly clear that AI is redefining creative boundaries. This democratization of tools and datasets is fostering a culture where designers can 'vibecode' logos, as noted by @kelin_online, and push the envelope of what is artistically possible.\n\nYet, as @kiiradesign and others point out, the quality of these outputs still hinges on the richness of available data and the creativity of human-AI collaboration. As AI-generated art becomes more prevalent, the challenge will be to maintain originality and depth in a world awash with machine-generated content.",
+    "section": "DESIGN",
     "column": "secondary",
-    "image": "/img/editorial.png",
-    "imageCaption": "A few see the horizon. Most look down."
+    "sources": [
+      "@stainfool",
+      "@hardmaru",
+      "@pritopian",
+      "@jackbutcher",
+      "@kelin_online",
+      "@kiiradesign"
+    ]
   },
   {
-    "headline": "Layout Ventures: The Thesis Crystallizes",
-    "subhead": "Design intelligence as the next platform shift",
-    "byline": "Business Desk",
-    "body": "The convergence of AI and design tools is no longer theoretical. With libraries like Pretext turning text layout into a mathematical function, and AI models increasingly capable of generating and evaluating visual compositions, the infrastructure for true design intelligence is falling into place.\n\nThe thesis is simple: design has been the last creative domain where AI assistance means 'generate and pray.' Color, spacing, alignment — these are already parameterizable. But typography and text layout have remained black boxes requiring the DOM to open. That era is ending.\n\nWhat comes next is constraint-satisfaction design: systems that can optimize across the full parameter space including typography, ensuring that headlines fit, body text flows, and every element respects both aesthetic and functional constraints — not through rendering loops, but through mathematics.\n\nThis is not about replacing designers. It is about giving them tools that understand the physics of their medium the way CAD software understands the physics of materials. The companies that build this infrastructure will define the next decade of creative tools.",
-    "section": "BUSINESS",
+    "headline": "Building Zero-Human Companies",
+    "subhead": "The orchestration layer for autonomous business",
+    "byline": "From the bookmarks desk",
+    "body": "In a move that could foreshadow the future of business, @dotta has open-sourced Paperclip, an orchestration layer designed for zero-human companies. This tool offers everything from org charts and task ownership to agent templates, allowing businesses to run autonomously with minimal human intervention.\n\nThe promise of Paperclip is to align goals and automate processes, creating a seamless workflow that minimizes human error and maximizes efficiency. As @odysseus0z describes, even simple tasks like dispatching tickets can be automated through elegantly minimal systems, demonstrating Paperclip's potential to transform mundane operations.\n\nThis push towards 'zero-human' operations reflects a broader trend of leveraging AI to streamline business processes, as seen in @gokulr's vision of software factories. By adopting these tools, companies can focus on innovation rather than administration, signaling a paradigm shift in how organizations are structured and operated.",
+    "section": "TOOLS",
     "column": "tertiary",
-    "image": "/img/business.png",
-    "imageCaption": "The architect's table, reimagined: design as constraint satisfaction."
+    "sources": [
+      "@dotta",
+      "@odysseus0z",
+      "@gokulr"
+    ]
   },
   {
-    "headline": "Weather",
-    "subhead": "",
-    "byline": "",
-    "body": "San Francisco — Morning fog clearing to partly cloudy skies. High 62°F. Winds W at 12 mph. Tonight: Clear. Low 48°F.",
-    "section": "WEATHER",
-    "column": "sidebar"
+    "headline": "AI's Creative Edge",
+    "subhead": "Reimagining art through AI lenses",
+    "byline": "From the bookmarks desk",
+    "body": "In an alternate timeline, we might be using Evangelion GUI designs instead of traditional command lines, as mused by @hardmaru. This playful conjecture underscores the potential of AI to disrupt conventional design paradigms and inspire new aesthetic standards.",
+    "section": "CULTURE",
+    "column": "sidebar",
+    "sources": [
+      "@hardmaru"
+    ]
   },
   {
-    "headline": "What We're Reading",
-    "subhead": "",
-    "byline": "",
-    "body": "Simon Willison's deep dive into Pretext's AI-assisted development methodology. Den Odell's argument that everyone is looking at the wrong Pretext demo — the real revolution is height prediction for virtual lists, not flashy animations. The typography community on TypeDrawers begins to weigh in on whether a JavaScript library can truly replicate browser text shaping. And on Hacker News, a spirited debate about whether Pretext should exist as a browser API rather than a userland library.",
+    "headline": "What We're Bookmarking",
+    "subhead": "Curiosities and insights from the digital ether",
+    "byline": "From the bookmarks desk",
+    "body": "In the realm of digital exploration, @intelligenceco introduces the General Intelligence Fellowship, offering financial incentives for starting new companies. Meanwhile, @kepano's Defuddle simplifies web content into Markdown for easier consumption. The ever-evolving AI landscape also sees @danshipper's collaborative document editor, Proof, where humans and AI agents co-author live documents. Lastly, @spielwerkapp's Cheats aims to make AI more accessible by providing pre-configured prompts for those less familiar with AI's intricate dialogues.",
     "section": "BRIEFING",
-    "column": "sidebar"
+    "column": "sidebar",
+    "sources": [
+      "@intelligenceco",
+      "@kepano",
+      "@danshipper",
+      "@spielwerkapp"
+    ]
+  },
+  {
+    "headline": "The Number: 378",
+    "subhead": "Iterations of AI in financial markets",
+    "byline": "From the bookmarks desk",
+    "body": "In a remarkable exercise of machine learning, @Chris_Worsey orchestrated 378 iterations of AI agents analyzing market data, each honing their financial acumen through a rigorous survival-of-the-fittest approach.",
+    "section": "DATA",
+    "column": "sidebar",
+    "sources": [
+      "@Chris_Worsey"
+    ]
   }
 ]
