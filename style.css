@@ -231,6 +231,66 @@ body {
   line-height: 18px;
 }
 
+/* ── Story images ── */
+
+.story-image {
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.story-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: grayscale(100%) contrast(1.15) brightness(1.05) sepia(20%);
+  mix-blend-mode: multiply;
+}
+
+.story-image-caption {
+  font-family: 'Inconsolata', monospace;
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #999;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid #d0c8b8;
+  line-height: 1.4;
+}
+
+/* Lead image: full width above columns */
+.story-image-lead {
+  margin-bottom: 14px;
+}
+
+.story-image-lead img {
+  max-height: 320px;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Secondary: smaller, constrained */
+.story-image-secondary {
+  margin-bottom: 12px;
+}
+
+.story-image-secondary img {
+  max-height: 220px;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Tertiary: compact */
+.story-image-tertiary {
+  margin-bottom: 10px;
+}
+
+.story-image-tertiary img {
+  max-height: 200px;
+  object-fit: cover;
+  object-position: center;
+}
+
 /* ── Drop cap ── */
 
 .drop-cap {
@@ -305,6 +365,10 @@ body {
     font-size: 50px;
     line-height: 40px;
   }
+
+  .story-image-lead img { max-height: 200px; }
+  .story-image-secondary img { max-height: 160px; }
+  .story-image-tertiary img { max-height: 140px; }
 
   .section-divider { margin: 12px 0; }
   .section-divider.thick { margin: 10px 0; }

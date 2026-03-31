@@ -215,6 +215,20 @@ function buildStory(story) {
   if (story.byline) article.appendChild(el('div', 'story-byline', story.byline))
   article.appendChild(el('div', 'story-rule'))
 
+  // Image placement varies by story role
+  if (story.image) {
+    const figure = el('figure', `story-image story-image-${story.column}`)
+    const img = document.createElement('img')
+    img.src = story.image
+    img.alt = story.imageCaption || story.headline
+    img.loading = 'lazy'
+    figure.appendChild(img)
+    if (story.imageCaption) {
+      figure.appendChild(el('figcaption', 'story-image-caption', story.imageCaption))
+    }
+    article.appendChild(figure)
+  }
+
   const bodyEl = renderStoryBody(story)
   article.appendChild(bodyEl)
 
