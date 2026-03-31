@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Reads x-bookmarks.jsonl, clusters by topic via OpenAI, writes stories.json
+// Stories include embedded quotes, tweet links, and images from the actual bookmarks
 
 import { readFileSync, writeFileSync } from 'fs'
 import { homedir } from 'os'
@@ -24,18 +25,31 @@ const bookmarks = []
 for (const line of lines) {
   try {
     const d = JSON.parse(line)
-    const dt = new Date(d.createdAt).getTime()
+    const dt_str = d.createdAt
+    let dt
+    try {
+      dt = new Date(dt_str).getTime()
+    } catch {
+      continue
+    }
     if (dt > cutoff && d.text && d.text.length > 20) {
+      const media = d.media || []
+      const imageUrl = media.find(m => m.type === 'photo')?.url
+        || media.find(m => m.type === 'video')?.url  // video thumbnail
+        || media.find(m => m.type === 'animated_gif')?.url
+        || null
+
       bookmarks.push({
+        id: d.id,
         author: d.author?.username || '?',
         authorName: d.author?.name || d.author?.username || '?',
-        text: d.text.slice(0, 500),
+        text: d.text.slice(0, 600),
         likes: d.likeCount || 0,
         retweets: d.retweetCount || 0,
-        replies: d.replyCount || 0,
         date: d.createdAt,
-        id: d.id,
-        quotedText: d.quotedTweet?.text?.slice(0, 200) || null,
+        url: d.url || `https://x.com/${d.author?.username}/status/${d.id}`,
+        imageUrl,
+        quotedText: d.quotedTweet?.text?.slice(0, 300) || null,
       })
     }
   } catch {}
@@ -46,48 +60,67 @@ const top = bookmarks.slice(0, 40)
 
 console.log(`Found ${bookmarks.length} bookmarks in last ${DAYS} days, using top ${top.length}`)
 
-// -- Ask OpenAI to cluster and write newspaper stories --
+// -- Build bookmark reference for the LLM --
 
-const prompt = `You are the editor-in-chief of a personal broadsheet newspaper for a tech executive. Your voice is like the best of the NYT technology section crossed with The Economist — authoritative, witty, opinionated. You don't just report what happened; you connect the dots, identify the trend beneath the surface, and tell the reader why it matters.
+const bookmarkRef = top.map((b, i) => {
+  let entry = `[${i + 1}] @${b.author} "${b.authorName}" (${b.likes}\u2665) [ID:${b.id}]: ${b.text}`
+  if (b.imageUrl) entry += `\n  [HAS IMAGE]`
+  if (b.quotedText) entry += `\n  QT: ${b.quotedText}`
+  return entry
+}).join('\n\n')
 
-Given these X/Twitter bookmarks from the reader's recent saves (sorted by engagement), cluster them into themes and write full newspaper stories.
+// -- Build lookup map --
+const bookmarkMap = {}
+for (const b of top) {
+  bookmarkMap[b.id] = b
+}
 
-BOOKMARKS:
-${top.map((b, i) => `[${i + 1}] @${b.author} (${b.likes}\u2665, ${b.retweets}RT): ${b.text}${b.quotedText ? `\n  QT: ${b.quotedText}` : ''}`).join('\n\n')}
+const prompt = `You are a sharp tech reporter writing for a personal broadsheet newspaper. Your beat: the X/Twitter bookmarks of a tech executive. Your job is to find the stories in the noise — connect dots, identify trends, and write pieces that feel like insider dispatches.
 
-Write a JSON array of exactly 6 stories:
+BOOKMARKS (sorted by engagement):
+${bookmarkRef}
 
-1. **LEAD** (column: "lead") — The biggest theme. 5-7 paragraphs. This is the front-page story that synthesizes the most significant pattern across multiple bookmarks. Go deep. Name people, quote tweets, connect dots. This should feel like a 500-word feature.
+Write a JSON array of exactly 6 stories. Each story MUST include an "embeds" array — these are direct references to specific bookmarks that should appear as visual quotes/cards within the story. The embeds make the paper feel alive and sourced.
 
-2. **SECONDARY** (column: "secondary") — A strong second story. 3-5 paragraphs. Different theme from the lead.
+STRUCTURE:
 
-3. **TERTIARY** (column: "tertiary") — A third angle. 3-4 paragraphs. Could be design, culture, or a counter-narrative.
+1. LEAD (column: "lead") — 5-7 paragraphs, the biggest trend. MUST have 3-4 embeds.
+2. SECONDARY (column: "secondary") — 3-5 paragraphs. 2-3 embeds.
+3. TERTIARY (column: "tertiary") — 3-4 paragraphs. 1-2 embeds.
+4. SIDEBAR (column: "sidebar") — 1-2 paragraphs, a tight observation. 1 embed.
+5. SIDEBAR "What We're Bookmarking" (column: "sidebar", section: "BRIEFING") — Flowing prose covering 4-5 bookmarks that didn't fit elsewhere. 3-4 embeds.
+6. SIDEBAR "The Number" (column: "sidebar", section: "DATA") — One striking number from the bookmarks. 0-1 embed.
 
-4. **SIDEBAR 1** (column: "sidebar") — A short topical piece. 1-2 paragraphs. Could be an observation, a hot take, or a mini-profile.
+EMBED FORMAT — each embed in the "embeds" array is:
+{
+  "bookmarkId": "[the ID from the bookmark]",
+  "pullQuote": "[a punchy 1-2 sentence excerpt from the tweet to display as a pull quote]",
+  "afterParagraph": [0-based index of which paragraph the embed appears after]
+}
 
-5. **SIDEBAR 2: "What We're Bookmarking"** (column: "sidebar", section: "BRIEFING") — A curated list of 4-5 notable bookmarks that didn't fit in the main stories. Write as flowing prose, not bullet points. Mention each @handle and what they shared.
-
-6. **SIDEBAR 3: "The Number"** (column: "sidebar", section: "DATA") — Pick the most striking statistic or number from the bookmarks and write a 1-2 sentence sidebar around it.
-
-Writing rules:
-- Write like a journalist, not a summarizer. Don't say "X shared" or "Y announced" as sentence openers — vary your construction. Lead with the insight, not the attribution.
-- Weave @handles into sentences naturally: "The autoresearch paradigm, first packaged by Andrej Karpathy and quickly generalized by @varun_mathur into a domain-agnostic swarm, has..."
-- Headlines: declarative, punchy, newspaper-style. "Agents Learn to Do Their Own Research" not "The Rise of AI Research Agents"
-- Subheads: one line, italic feel, adds context the headline doesn't
-- Body paragraphs separated by \\n\\n (literal in JSON)
+WRITING RULES:
+- Write like the NYT tech section meets The Economist. Authoritative, witty, opinionated.
+- Lead with insights, not attributions. Bad: "@karpathy shared..." Good: "The autoresearch paradigm crystallized this month when Karpathy packaged his loop into a standalone repo..."
+- Weave @handles naturally into the narrative
+- Headlines: declarative and punchy. "Agents Learn to Research Themselves" not "The Rise of AI Agents"
 - No emoji, no markdown, no bullet points in story bodies
-- The tone should make the reader feel like an insider who sees the pattern before the crowd does
+- Paragraph breaks as \\n\\n in JSON strings
+- Pick embeds that are the most visual, quotable, or high-engagement
+- For the BRIEFING sidebar, each mentioned bookmark should be an embed
 
-Output ONLY valid JSON array, no markdown fences, no commentary:
+Output ONLY valid JSON, no fences:
 [
   {
     "headline": "...",
     "subhead": "...",
     "byline": "From the bookmarks desk",
     "body": "...",
-    "section": "TECHNOLOGY|DESIGN|AI|TOOLS|CULTURE|EDITORIAL|BRIEFING|DATA",
+    "section": "...",
     "column": "lead|secondary|tertiary|sidebar",
-    "sources": ["@handle1", "@handle2"]
+    "sources": ["@handle1"],
+    "embeds": [
+      {"bookmarkId": "...", "pullQuote": "...", "afterParagraph": 0}
+    ]
   }
 ]`
 
@@ -118,13 +151,37 @@ async function generate() {
   content = content.replace(/^```json?\n?/, '').replace(/\n?```$/, '')
 
   const stories = JSON.parse(content)
+
+  // Hydrate embeds with actual bookmark data (images, URLs, author info)
+  for (const story of stories) {
+    if (!story.embeds) story.embeds = []
+    story.embeds = story.embeds.map(embed => {
+      const bm = bookmarkMap[embed.bookmarkId]
+      if (!bm) return null
+      return {
+        ...embed,
+        author: bm.author,
+        authorName: bm.authorName,
+        tweetUrl: bm.url,
+        imageUrl: bm.imageUrl,
+        likes: bm.likes,
+        fullText: bm.text.slice(0, 280),
+      }
+    }).filter(Boolean)
+  }
+
   writeFileSync(STORIES_PATH, JSON.stringify(stories, null, 2) + '\n')
   console.log(`Wrote ${stories.length} stories to stories.json`)
 
+  let totalEmbeds = 0
+  let embedsWithImages = 0
   for (const s of stories) {
-    console.log(`  [${s.column}] ${s.headline}`)
-    if (s.sources) console.log(`    sources: ${s.sources.join(', ')}`)
+    const imgs = s.embeds.filter(e => e.imageUrl).length
+    totalEmbeds += s.embeds.length
+    embedsWithImages += imgs
+    console.log(`  [${s.column}] ${s.headline} (${s.embeds.length} embeds, ${imgs} with images)`)
   }
+  console.log(`\nTotal: ${totalEmbeds} embeds, ${embedsWithImages} with images`)
 }
 
 generate().catch(e => {

@@ -1,83 +1,241 @@
 [
   {
-    "headline": "The Rise of Autonomous Research",
-    "subhead": "AI agents are taking the lead in research and innovation",
+    "headline": "Agents Learn to Research Themselves",
+    "subhead": "Autonomous AI agents are redefining the research landscape.",
     "byline": "From the bookmarks desk",
-    "body": "The autoresearch paradigm, first packaged by Andrej Karpathy and quickly generalized by @varun_mathur into a domain-agnostic swarm, has ignited a revolution in how research is conducted. Karpathy's project allows AI agents to iterate on code and prompts independently, turning human researchers into managers of autonomous systems. As @tobi demonstrated, even non-researchers can achieve significant gains by leveraging these systems to optimize models overnight.\n\n@Chris_Worsey applied this loop to financial markets, where AI agents debate and refine investment strategies, adapting themselves through a process akin to natural selection. Meanwhile, @AlexFinn has created an autonomous R&D department that continuously refines business strategies. This shift from human-driven to agent-driven research challenges the traditional notion of innovation, placing AI at the helm of discovery.\n\nDespite the excitement, this trend raises profound questions about the future of human roles in innovation. As AI assumes more responsibility, experts like @TukiFromKL note the irony: those who once taught coding are now advising us to manage rather than create. The implications of this shift are vast, turning the IDE of the future into a command center for managing AI.\n\nIn this new era, @karpathy suggests, organizations will need to adapt to become more legible and controllable, akin to managing an orchestra of agents. The ability to 'fork' agentic organizations could democratize innovation, allowing anyone to pilot new ideas at scale.",
-    "section": "AI",
+    "body": "The autoresearch paradigm crystallized this month when Andrej Karpathy packaged his loop into a standalone repo, empowering AI agents to conduct endless iterations of learning and experimentation without human intervention. This shift signifies a monumental leap towards AI-led research, where agents self-direct their learning to make rapid progress.\n\nIt echoes a growing trend where programming shifts from writing lines of code to managing a fleet of intelligent agents. Karpathy himself predicts a future where humans move upwards in abstraction, programming at the level of agents who autonomously handle tasks.\n\nThe introduction of Paperclip by @dotta further underlines this evolution. Paperclip serves as the orchestration layer for zero-human companies, enabling businesses to run autonomously with AI agents at the helm.\n\nMeanwhile, @Varun's Agentic General Intelligence 3.0.10 extends Karpathy's autoresearch loop into a domain-agnostic system capable of solving complex optimization problems across sectors, highlighting the potential for AI to transcend traditional research boundaries.\n\nIn practice, @tobi's application of the autoresearch loop to improve query-expansion models illustrates the tangible benefits of this approach—increased efficiency, improved models, and an overall faster pace of innovation.",
+    "section": "lead",
     "column": "lead",
     "sources": [
       "@karpathy",
+      "@dotta",
       "@varun_mathur",
-      "@tobi",
-      "@Chris_Worsey",
-      "@AlexFinn",
-      "@TukiFromKL"
+      "@tobi"
+    ],
+    "embeds": [
+      {
+        "bookmarkId": "2030371219518931079",
+        "pullQuote": "The goal is to engineer your agents to make the fastest research progress indefinitely and without any of your own involvement.",
+        "afterParagraph": 0,
+        "author": "karpathy",
+        "authorName": "Andrej Karpathy",
+        "tweetUrl": "https://x.com/karpathy/status/2030371219518931079",
+        "imageUrl": "https://pbs.twimg.com/media/HC1KyorbEAAoGWr.jpg",
+        "likes": 28242,
+        "fullText": "I packaged up the \"autoresearch\" project into a new self-contained minimal repo if people would like to play over the weekend. It's basically nanochat LLM training core stripped down to a single-GPU, one file version of ~630 lines of code, then:\n\n- the human iterates on the promp"
+      },
+      {
+        "bookmarkId": "2031767720933634100",
+        "pullQuote": "It's still programming, but the basic unit of interest is not one file but one agent.",
+        "afterParagraph": 1,
+        "author": "karpathy",
+        "authorName": "Andrej Karpathy",
+        "tweetUrl": "https://x.com/karpathy/status/2031767720933634100",
+        "imageUrl": null,
+        "likes": 10546,
+        "fullText": "Expectation: the age of the IDE is over\nReality: we’re going to need a bigger IDE\n(imo).\n\nIt just looks very different because humans now move upwards and program at a higher level - the basic unit of interest is not one file but one agent. It’s still programming."
+      },
+      {
+        "bookmarkId": "2029239759428780116",
+        "pullQuote": "It's everything you need to run an autonomous business.",
+        "afterParagraph": 2,
+        "author": "dotta",
+        "authorName": "dotta",
+        "tweetUrl": "https://x.com/dotta/status/2029239759428780116",
+        "imageUrl": "https://pbs.twimg.com/amplify_video_thumb/2029220741435240448/img/KzQ1QjBWQkGJke82.jpg",
+        "likes": 7729,
+        "fullText": "We just open-sourced Paperclip: the orchestration layer for zero-human companies\n\nIt's everything you need to run an autonomous business: org charts, goal alignment, task ownership, budgets, agent templates\n\nJust run `npx paperclipai onboard`\n\nhttps://t.co/wuDdEmrSMx\n\nMore 👇 htt"
+      },
+      {
+        "bookmarkId": "2032671842230501729",
+        "pullQuote": "Now anyone can propose an optimization problem in plain English, and the network spins up a distributed swarm to solve it.",
+        "afterParagraph": 3,
+        "author": "varun_mathur",
+        "authorName": "Varun",
+        "tweetUrl": "https://x.com/varun_mathur/status/2032671842230501729",
+        "imageUrl": "https://pbs.twimg.com/amplify_video_thumb/2032671228775845889/img/co98GHR9CAi3YtfE.jpg",
+        "likes": 5116,
+        "fullText": "Agentic General Intelligence | v3.0.10\n\nWe made the Karpathy autoresearch loop generic. Now anyone can propose an optimization problem in plain English, and the network spins up a distributed swarm to solve it - no code required. It also compounds intelligence across all domains "
+      }
     ]
   },
   {
-    "headline": "Designing the Future",
-    "subhead": "AI meets art in a creative confluence",
+    "headline": "The Evolution of the IDE: Command Centers for AI",
+    "subhead": "Forget files and scripts; meet the new breed of AI command centers.",
     "byline": "From the bookmarks desk",
-    "body": "The intersection of design and AI is producing a creative renaissance. From @stainfool and @hardmaru's exploration of Evangelion-inspired GUIs to @pritopian's ambitious graphic design dataset, a new wave of AI-assisted artistry is emerging. This dataset, an order of magnitude larger than previous collections, promises to transform how we generate and interact with digital art.\n\nAs @jackbutcher shares his open-sourced writing voice, it becomes increasingly clear that AI is redefining creative boundaries. This democratization of tools and datasets is fostering a culture where designers can 'vibecode' logos, as noted by @kelin_online, and push the envelope of what is artistically possible.\n\nYet, as @kiiradesign and others point out, the quality of these outputs still hinges on the richness of available data and the creativity of human-AI collaboration. As AI-generated art becomes more prevalent, the challenge will be to maintain originality and depth in a world awash with machine-generated content.",
-    "section": "DESIGN",
+    "body": "The age of the Integrated Development Environment (IDE) is not over; it is transforming. As AI agents become integral to programming, the traditional structure of IDEs evolves into command centers where developers manage swarms of agents, each focusing on specific tasks.\n\n@karpathy envisions a future where IDEs cater to teams of agents, acting as a centralized hub for their activities. This new paradigm is analogous to a control room, where toggling visibility, monitoring activity, and integrating tools are essential.\n\nMeanwhile, @Tuki draws parallels between this modern IDE and a tmux grid, where developers oversee AI processes much like strategizing in a game of StarCraft. The command center IDE represents not just a tool but a strategy for efficient AI management.\n\nThis shift in the IDE landscape underscores the broader transition in tech, where managing AI agents at a higher abstraction level becomes the norm.",
+    "section": "secondary",
     "column": "secondary",
     "sources": [
-      "@stainfool",
-      "@hardmaru",
-      "@pritopian",
-      "@jackbutcher",
-      "@kelin_online",
-      "@kiiradesign"
+      "@karpathy",
+      "@Tuki"
+    ],
+    "embeds": [
+      {
+        "bookmarkId": "2031767720933634100",
+        "pullQuote": "Reality: we’re going to need a bigger IDE.",
+        "afterParagraph": 0,
+        "author": "karpathy",
+        "authorName": "Andrej Karpathy",
+        "tweetUrl": "https://x.com/karpathy/status/2031767720933634100",
+        "imageUrl": null,
+        "likes": 10546,
+        "fullText": "Expectation: the age of the IDE is over\nReality: we’re going to need a bigger IDE\n(imo).\n\nIt just looks very different because humans now move upwards and program at a higher level - the basic unit of interest is not one file but one agent. It’s still programming."
+      },
+      {
+        "bookmarkId": "2031770607466291393",
+        "pullQuote": "You can’t fork classical orgs (eg Microsoft) but you’ll be able to fork agentic orgs.",
+        "afterParagraph": 1,
+        "author": "karpathy",
+        "authorName": "Andrej Karpathy",
+        "tweetUrl": "https://x.com/karpathy/status/2031770607466291393",
+        "imageUrl": "https://pbs.twimg.com/media/HDJMmaaaEAA8isb.jpg",
+        "likes": 3551,
+        "fullText": "All of these patterns as an example are just matters of “org code”. The IDE helps you build, run, manage them. You can’t fork classical orgs (eg Microsoft) but you’ll be able to fork agentic orgs. https://t.co/VBfL9ZzxKs"
+      },
+      {
+        "bookmarkId": "2031784108301472030",
+        "pullQuote": "Just manage the agents that write it for you.",
+        "afterParagraph": 2,
+        "author": "TukiFromKL",
+        "authorName": "Tuki",
+        "tweetUrl": "https://x.com/TukiFromKL/status/2031784108301472030",
+        "imageUrl": "https://pbs.twimg.com/amplify_video_thumb/2031784043407122432/img/pKBvqhrr95nFvyq-.jpg",
+        "likes": 1695,
+        "fullText": "🚨Did you see what Karpathy just said? Stop everything and read this.\n\n3 years ago this man was teaching the world how to build neural networks from scratch.. Stanford lectures. YouTube tutorials.. \"Here's how to write a GPT from zero.\"\n\n> Now he's saying don't write code at all."
+      }
     ]
   },
   {
-    "headline": "Building Zero-Human Companies",
-    "subhead": "The orchestration layer for autonomous business",
+    "headline": "Autonomous Business: A New Frontier",
+    "subhead": "Zero-human companies are now a reality.",
     "byline": "From the bookmarks desk",
-    "body": "In a move that could foreshadow the future of business, @dotta has open-sourced Paperclip, an orchestration layer designed for zero-human companies. This tool offers everything from org charts and task ownership to agent templates, allowing businesses to run autonomously with minimal human intervention.\n\nThe promise of Paperclip is to align goals and automate processes, creating a seamless workflow that minimizes human error and maximizes efficiency. As @odysseus0z describes, even simple tasks like dispatching tickets can be automated through elegantly minimal systems, demonstrating Paperclip's potential to transform mundane operations.\n\nThis push towards 'zero-human' operations reflects a broader trend of leveraging AI to streamline business processes, as seen in @gokulr's vision of software factories. By adopting these tools, companies can focus on innovation rather than administration, signaling a paradigm shift in how organizations are structured and operated.",
-    "section": "TOOLS",
+    "body": "The concept of a zero-human company has moved from fantasy to reality with the open-sourcing of Paperclip by @dotta. This orchestration layer is designed to enable businesses to operate autonomously, managing everything from organizational charts to task ownership.\n\nThe potential for AI in the business world is immense, providing efficiencies and opportunities for innovation previously thought impossible. By integrating AI agents at all levels, companies can streamline operations and focus on strategic growth.\n\nThis trend is exemplified by @Chris_Worsey, who uses Karpathy's autoresearch loop to have AI agents debate market strategies and dynamically adjust their approaches based on real-time data. Such systems highlight the effectiveness of AI-led decision-making in complex environments.",
+    "section": "tertiary",
     "column": "tertiary",
     "sources": [
       "@dotta",
-      "@odysseus0z",
-      "@gokulr"
+      "@Chris_Worsey"
+    ],
+    "embeds": [
+      {
+        "bookmarkId": "2029239759428780116",
+        "pullQuote": "We just open-sourced Paperclip: the orchestration layer for zero-human companies.",
+        "afterParagraph": 0,
+        "author": "dotta",
+        "authorName": "dotta",
+        "tweetUrl": "https://x.com/dotta/status/2029239759428780116",
+        "imageUrl": "https://pbs.twimg.com/amplify_video_thumb/2029220741435240448/img/KzQ1QjBWQkGJke82.jpg",
+        "likes": 7729,
+        "fullText": "We just open-sourced Paperclip: the orchestration layer for zero-human companies\n\nIt's everything you need to run an autonomous business: org charts, goal alignment, task ownership, budgets, agent templates\n\nJust run `npx paperclipai onboard`\n\nhttps://t.co/wuDdEmrSMx\n\nMore 👇 htt"
+      },
+      {
+        "bookmarkId": "2031821234795659717",
+        "pullQuote": "Every recommendation scored against real outcomes.",
+        "afterParagraph": 2,
+        "author": "Chris_Worsey",
+        "authorName": "Chris Worsey",
+        "tweetUrl": "https://x.com/Chris_Worsey/status/2031821234795659717",
+        "imageUrl": null,
+        "likes": 3963,
+        "fullText": "I took the @karpathy autoresearch loop and pointed it at markets. \n\n25 AI agents debate macro, rates, commodities, sectors, and single stocks daily. Every recommendation scored against real outcomes. Worst agent by rolling Sharpe gets its prompt rewritten by the system. Keep or r"
+      }
     ]
   },
   {
-    "headline": "AI's Creative Edge",
-    "subhead": "Reimagining art through AI lenses",
+    "headline": "Evangelion's Artistic Influence on GUI Design",
+    "subhead": "A nostalgic look at GUI design through the lens of Evangelion.",
     "byline": "From the bookmarks desk",
-    "body": "In an alternate timeline, we might be using Evangelion GUI designs instead of traditional command lines, as mused by @hardmaru. This playful conjecture underscores the potential of AI to disrupt conventional design paradigms and inspire new aesthetic standards.",
-    "section": "CULTURE",
+    "body": "GUI design in anime like Evangelion has left an indelible mark on contemporary digital interfaces. This influence manifests in the unique aesthetic choices and layouts that continue to inspire designers today.",
+    "section": "sidebar",
     "column": "sidebar",
     "sources": [
-      "@hardmaru"
+      "@stainfool"
+    ],
+    "embeds": [
+      {
+        "bookmarkId": "2030202875297587402",
+        "pullQuote": "GUI design in Evangelion.",
+        "afterParagraph": 0,
+        "author": "stainfool",
+        "authorName": "steinful",
+        "tweetUrl": "https://x.com/stainfool/status/2030202875297587402",
+        "imageUrl": "https://pbs.twimg.com/amplify_video_thumb/2030202696783781888/img/4yztE7Txri_jY6z0.jpg",
+        "likes": 13430,
+        "fullText": "GUI design in Evangelion https://t.co/FlGXEOdhf6"
+      }
     ]
   },
   {
     "headline": "What We're Bookmarking",
-    "subhead": "Curiosities and insights from the digital ether",
+    "subhead": "A curated selection of bookmarks that piqued our interest this week.",
     "byline": "From the bookmarks desk",
-    "body": "In the realm of digital exploration, @intelligenceco introduces the General Intelligence Fellowship, offering financial incentives for starting new companies. Meanwhile, @kepano's Defuddle simplifies web content into Markdown for easier consumption. The ever-evolving AI landscape also sees @danshipper's collaborative document editor, Proof, where humans and AI agents co-author live documents. Lastly, @spielwerkapp's Cheats aims to make AI more accessible by providing pre-configured prompts for those less familiar with AI's intricate dialogues.",
+    "body": "From the fascinating GUI designs inspired by Evangelion shared by @stainfool, to the humorous yet insightful reflections on the evolution of IDEs by @karpathy, this week's bookmarks provide a blend of nostalgia and forward-thinking innovation.\n\n@Y2KKAIN reflects on cinematic computer displays, drawing parallels with contemporary software systems like Palantir, while @lennysan's gaze into the future, spurred by an image from the Anthropic labor market impact report, is a thought-provoking commentary on the evolving job landscape.\n\nThe artistry in GUI and the strategic shifts in software design continue to captivate and inspire.",
     "section": "BRIEFING",
     "column": "sidebar",
     "sources": [
-      "@intelligenceco",
-      "@kepano",
-      "@danshipper",
-      "@spielwerkapp"
+      "@stainfool",
+      "@karpathy",
+      "@Y2KKAIN",
+      "@lennysan"
+    ],
+    "embeds": [
+      {
+        "bookmarkId": "2030202875297587402",
+        "pullQuote": "GUI design in Evangelion.",
+        "afterParagraph": 0,
+        "author": "stainfool",
+        "authorName": "steinful",
+        "tweetUrl": "https://x.com/stainfool/status/2030202875297587402",
+        "imageUrl": "https://pbs.twimg.com/amplify_video_thumb/2030202696783781888/img/4yztE7Txri_jY6z0.jpg",
+        "likes": 13430,
+        "fullText": "GUI design in Evangelion https://t.co/FlGXEOdhf6"
+      },
+      {
+        "bookmarkId": "2031767720933634100",
+        "pullQuote": "Reality: we’re going to need a bigger IDE.",
+        "afterParagraph": 0,
+        "author": "karpathy",
+        "authorName": "Andrej Karpathy",
+        "tweetUrl": "https://x.com/karpathy/status/2031767720933634100",
+        "imageUrl": null,
+        "likes": 10546,
+        "fullText": "Expectation: the age of the IDE is over\nReality: we’re going to need a bigger IDE\n(imo).\n\nIt just looks very different because humans now move upwards and program at a higher level - the basic unit of interest is not one file but one agent. It’s still programming."
+      },
+      {
+        "bookmarkId": "2032939141046927430",
+        "pullQuote": "Reminds me of the computer displays from the 1981 film Escape from New York.",
+        "afterParagraph": 1,
+        "author": "Y2KKAIN",
+        "authorName": "𝙆𝘼𝙄𝙉/カイン",
+        "tweetUrl": "https://x.com/Y2KKAIN/status/2032939141046927430",
+        "imageUrl": "https://pbs.twimg.com/media/HDZyqG-XkAEtjTh.jpg",
+        "likes": 2625,
+        "fullText": "Reminds me of the computer displays from the 1981 film Escape from New York. https://t.co/SzUgkBJi9f"
+      },
+      {
+        "bookmarkId": "2029693921870455060",
+        "pullQuote": "Can't stop staring at this image and thinking about what it means for the future.",
+        "afterParagraph": 1,
+        "author": "lennysan",
+        "authorName": "Lenny Rachitsky",
+        "tweetUrl": "https://x.com/lennysan/status/2029693921870455060",
+        "imageUrl": null,
+        "likes": 2495,
+        "fullText": "Can't stop staring at this image and thinking about what it means for the future"
+      }
     ]
   },
   {
-    "headline": "The Number: 378",
-    "subhead": "Iterations of AI in financial markets",
+    "headline": "The Number",
+    "subhead": "Exploring the impact of AI on modern enterprises.",
     "byline": "From the bookmarks desk",
-    "body": "In a remarkable exercise of machine learning, @Chris_Worsey orchestrated 378 iterations of AI agents analyzing market data, each honing their financial acumen through a rigorous survival-of-the-fittest approach.",
+    "body": "378: The number of iterations it took for AI agents using Karpathy's loop to develop effective market strategies. This emphasizes the relentless, iterative nature of AI learning and its profound ability to optimize and strategize in complex scenarios.",
     "section": "DATA",
     "column": "sidebar",
     "sources": [
       "@Chris_Worsey"
-    ]
+    ],
+    "embeds": []
   }
 ]
