@@ -14,6 +14,19 @@ const FONTS = {
 }
 
 const COL_GAP = 18 // matches .columns-wrapper gap
+const MIN_COL_WIDTH = 200 // px — below this, reduce column count
+
+// Responsive: clamp column count based on available width
+function getColCount(desiredCols, availableWidth) {
+  let cols = desiredCols
+  while (cols > 1) {
+    const gaps = (cols - 1) * COL_GAP
+    const colW = (availableWidth - gaps) / cols
+    if (colW >= MIN_COL_WIDTH) break
+    cols--
+  }
+  return cols
+}
 
 function formatDate() {
   return new Date().toLocaleDateString('en-US', {
@@ -60,9 +73,8 @@ function renderStoryBody(story) {
     const availableWidth = container.offsetWidth
     if (availableWidth <= 0) return
 
-    const numCols = config.cols
+    const numCols = getColCount(config.cols, availableWidth)
     if (numCols === 1) {
-      // Single column: just render paragraphs directly
       renderSingleColumn(container, story, config)
       return
     }
