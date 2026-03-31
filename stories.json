@@ -1,9 +1,9 @@
 [
   {
     "headline": "Agents Learn to Research Themselves",
-    "subhead": "Karpathy's autoresearch project marks a new era of autonomous AI development",
+    "subhead": "Karpathy's autoresearch loop takes AI to new self-sufficient heights.",
     "byline": "From the bookmarks desk",
-    "body": "The autoresearch paradigm crystallized this month when Karpathy packaged his loop into a standalone repo, capturing the tech world’s imagination. This minimalistic setup allows AI agents to iteratively train themselves through a self-sustaining loop, fundamentally altering how we perceive AI development.\n\nGone are the days when human programmers had to painstakingly guide every step of AI development. Now, the agents are empowered to conduct their own research, refining their capabilities in a continuous cycle of improvement.\n\nThe push for self-sufficient AI is not just about efficiency; it's about scalability. By removing human intervention from the equation, these systems can adapt swiftly to vast datasets, optimizing themselves faster than any human could manage.\n\nThis shift fundamentally changes the role of programmers, moving them from direct coders to curators and managers of AI systems. The era of human-led coding is giving way to an age where agents manage agents, and the implications for industries from finance to retail are immense.",
+    "body": "The autoresearch paradigm crystallized this month when Karpathy packaged his loop into a standalone repo. This development marks a pivotal shift where AI agents become self-researching entities, capable of iterating on their training without human intervention.\n\nAndrej Karpathy's breakthrough presents an autonomous loop where agents iterate both the training code and the human prompts, aiming for continuous progress without human input. Such autonomy promises rapid advancements by freeing human researchers to focus on higher-level tasks.\n\nThe concept of 'agentic orgs' is likely to redefine corporate structures, with companies able to fork and optimize organizational agents as easily as code repositories. This could democratize access to sophisticated management capabilities, allowing smaller entities to compete with tech giants.\n\nAs companies explore these autonomous loops, the potential for software factories becomes evident. Enterprises are already deploying cloud-based coding agents that can operate independently, streamlining processes across industries.",
     "section": "Technology",
     "column": "lead",
     "sources": [
@@ -12,7 +12,7 @@
     "embeds": [
       {
         "bookmarkId": "2030371219518931079",
-        "pullQuote": "It's basically nanochat LLM training core stripped down to a single-GPU, one file version of ~630 lines of code.",
+        "pullQuote": "I packaged up the 'autoresearch' project into a new self-contained minimal repo if people would like to play over the weekend.",
         "afterParagraph": 0,
         "author": "karpathy",
         "authorName": "Andrej Karpathy",
@@ -22,34 +22,34 @@
         "fullText": "I packaged up the \"autoresearch\" project into a new self-contained minimal repo if people would like to play over the weekend. It's basically nanochat LLM training core stripped down to a single-GPU, one file version of ~630 lines of code, then:\n\n- the human iterates on the promp"
       },
       {
-        "bookmarkId": "2033949937936085378",
-        "pullQuote": "https://t.co/45C3gKydTK",
-        "afterParagraph": 1,
-        "author": "trq212",
-        "authorName": "Thariq",
-        "tweetUrl": "https://x.com/trq212/status/2033949937936085378",
+        "bookmarkId": "2031767720933634100",
+        "pullQuote": "Expectation: the age of the IDE is over Reality: we’re going to need a bigger IDE.",
+        "afterParagraph": 2,
+        "author": "karpathy",
+        "authorName": "Andrej Karpathy",
+        "tweetUrl": "https://x.com/karpathy/status/2031767720933634100",
         "imageUrl": null,
-        "likes": 15769,
-        "fullText": "https://t.co/45C3gKydTK"
+        "likes": 10546,
+        "fullText": "Expectation: the age of the IDE is over\nReality: we’re going to need a bigger IDE\n(imo).\n\nIt just looks very different because humans now move upwards and program at a higher level - the basic unit of interest is not one file but one agent. It’s still programming."
       },
       {
-        "bookmarkId": "2032671842230501729",
-        "pullQuote": "This is, hyperspace, and it now has these three new powerful features:",
+        "bookmarkId": "2031770607466291393",
+        "pullQuote": "You can’t fork classical orgs (eg Microsoft) but you’ll be able to fork agentic orgs.",
         "afterParagraph": 3,
-        "author": "varun_mathur",
-        "authorName": "Varun",
-        "tweetUrl": "https://x.com/varun_mathur/status/2032671842230501729",
-        "imageUrl": "https://pbs.twimg.com/amplify_video_thumb/2032671228775845889/img/co98GHR9CAi3YtfE.jpg",
-        "likes": 5116,
-        "fullText": "Agentic General Intelligence | v3.0.10\n\nWe made the Karpathy autoresearch loop generic. Now anyone can propose an optimization problem in plain English, and the network spins up a distributed swarm to solve it - no code required. It also compounds intelligence across all domains "
+        "author": "karpathy",
+        "authorName": "Andrej Karpathy",
+        "tweetUrl": "https://x.com/karpathy/status/2031770607466291393",
+        "imageUrl": "https://pbs.twimg.com/media/HDJMmaaaEAA8isb.jpg",
+        "likes": 3551,
+        "fullText": "All of these patterns as an example are just matters of “org code”. The IDE helps you build, run, manage them. You can’t fork classical orgs (eg Microsoft) but you’ll be able to fork agentic orgs. https://t.co/VBfL9ZzxKs"
       }
     ]
   },
   {
-    "headline": "The Rise of Paperclip: Zero-Human Companies",
-    "subhead": "Open-sourcing the business of tomorrow, today",
+    "headline": "Paperclip: The Zero-Human Business Revolution",
+    "subhead": "Open-source orchestration tools are reshaping enterprise management.",
     "byline": "From the bookmarks desk",
-    "body": "In a move that could redefine business operations, Paperclip has been open-sourced, offering a complete framework for zero-human companies. With features like org charts, goal alignment, task ownership, and agent templates, Paperclip represents the future of self-operating businesses.\n\nThis orchestration layer is designed to maximize efficiency and scalability by utilizing AI agents to manage and execute tasks traditionally performed by humans. The implications for industries are profound, potentially reducing costs and increasing productivity across the board.\n\nThe open-source nature of Paperclip allows for rapid community-driven improvements, ensuring that it remains at the cutting edge of AI and organizational development.",
+    "body": "The concept of zero-human companies is gaining traction with the introduction of tools like Paperclip. This open-source orchestration layer allows businesses to operate autonomously by aligning organizational goals, task ownership, and budgets through AI agents.\n\nWith seamless integration and a growing community, Paperclip is positioned as a game-changer for startups and established firms alike. By providing the infrastructure for agent-driven operations, it nullifies the need for traditional management hierarchies.\n\nMoreover, the tool's popularity is reflected in its rapid adoption, with thousands of stars gained shortly after its launch. This surge underscores a collective readiness to embrace automated business operations.",
     "section": "Business",
     "column": "secondary",
     "sources": [
@@ -58,7 +58,7 @@
     "embeds": [
       {
         "bookmarkId": "2029239759428780116",
-        "pullQuote": "It's everything you need to run an autonomous business: org charts, goal alignment, task ownership, budgets, agent templates.",
+        "pullQuote": "We just open-sourced Paperclip: the orchestration layer for zero-human companies.",
         "afterParagraph": 0,
         "author": "dotta",
         "authorName": "dotta",
@@ -68,78 +68,78 @@
         "fullText": "We just open-sourced Paperclip: the orchestration layer for zero-human companies\n\nIt's everything you need to run an autonomous business: org charts, goal alignment, task ownership, budgets, agent templates\n\nJust run `npx paperclipai onboard`\n\nhttps://t.co/wuDdEmrSMx\n\nMore 👇 htt"
       },
       {
-        "bookmarkId": "2033566567351435748",
-        "pullQuote": "Most people don’t know what to type. AI unlocked a ton of skills for experts, but the rest of us kinda need a… cheat.",
-        "afterParagraph": 2,
-        "author": "spielwerkapp",
-        "authorName": "spielwerk",
-        "tweetUrl": "https://x.com/spielwerkapp/status/2033566567351435748",
-        "imageUrl": "https://pbs.twimg.com/amplify_video_thumb/2033566367085928448/img/uGujZrY6nkfnW1gD.jpg",
-        "likes": 1436,
-        "fullText": "Today, we’re introducing Cheats.\n\nPrompting has failed us. Most people don’t know what to type.\n\nAI unlocked a ton of skills for experts, but the rest of us kinda need a… cheat.\n\nSound on! https://t.co/sg8AjxjeI1"
+        "bookmarkId": "2029885579715039312",
+        "pullQuote": "This agentic team and business orchestrator called Paperclip is blowing up right now, gained more than 4k+ stars since its launch 2 days ago.",
+        "afterParagraph": 1,
+        "author": "meta_alchemist",
+        "authorName": "Meta Alchemist",
+        "tweetUrl": "https://x.com/meta_alchemist/status/2029885579715039312",
+        "imageUrl": "https://pbs.twimg.com/media/HCuYeRybAAA9u6D.png",
+        "likes": 716,
+        "fullText": "this agentic team and business orchestrator called Paperclip is blowing up right now, \n\ngained more than 4k+ stars since its launch 2 days ago, and it's free!\n\ni've been saying how it was pointless that everyone is trying to spawn a new mission control with Openclaw, and we need "
       }
     ]
   },
   {
-    "headline": "The New Role of IDEs in Agent-Driven Programming",
-    "subhead": "As programming evolves, so do the tools we use",
+    "headline": "Crafting the Future: AI in Design",
+    "subhead": "Generative algorithms reshape creative processes.",
     "byline": "From the bookmarks desk",
-    "body": "The age of the IDE is far from over, but its role is evolving dramatically. As programming moves to a higher level, focusing on managing agents rather than writing code line by line, the basic unit of interest has shifted.\n\nKarpathy argues that we are not abandoning IDEs but rather transforming them into command centers for managing AI agents. This new breed of IDE will allow programmers to oversee multiple agents, each working on different aspects of a project, from a single interface.\n\nThis evolution is not just about convenience but about harnessing the power of AI to its fullest potential. As more developers adopt this agentic approach, the tools they use will need to adapt, providing greater oversight and control over increasingly complex systems.",
-    "section": "Development",
+    "body": "The world of design is undergoing a transformation fueled by generative algorithms and AI tools. Platforms like Deconstructed.Design offer a glimpse into the potential of AI-driven creativity, where traditional barriers are dismantled.\n\nAs AI hones its ability to generate and iterate designs, the industry is poised for a renaissance where human designers collaborate with machines, unlocking novel aesthetics and efficiencies. This evolution challenges designers to adapt and harness these tools, creating a symbiotic relationship between human intuition and machine precision.",
+    "section": "Design",
     "column": "tertiary",
     "sources": [
-      "@karpathy"
+      "@FigsFromPlums"
     ],
     "embeds": [
       {
-        "bookmarkId": "2031767720933634100",
-        "pullQuote": "Expectation: the age of the IDE is over Reality: we’re going to need a bigger IDE.",
+        "bookmarkId": "2031762077447057806",
+        "pullQuote": "by deconstructed.design",
         "afterParagraph": 0,
-        "author": "karpathy",
-        "authorName": "Andrej Karpathy",
-        "tweetUrl": "https://x.com/karpathy/status/2031767720933634100",
-        "imageUrl": null,
-        "likes": 10546,
-        "fullText": "Expectation: the age of the IDE is over\nReality: we’re going to need a bigger IDE\n(imo).\n\nIt just looks very different because humans now move upwards and program at a higher level - the basic unit of interest is not one file but one agent. It’s still programming."
+        "author": "FigsFromPlums",
+        "authorName": "Figs From Plums",
+        "tweetUrl": "https://x.com/FigsFromPlums/status/2031762077447057806",
+        "imageUrl": "https://pbs.twimg.com/media/HDFWJu_WoAE9tpd.jpg",
+        "likes": 5115,
+        "fullText": "by deconstructed​.​design https://t.co/VrFZLbOi9n"
       }
     ]
   },
   {
-    "headline": "Autonomous Agents in Finance",
-    "subhead": "AI agents are now trading and evolving strategies with minimal human input",
+    "headline": "The AI Command Center",
+    "subhead": "Reimagining the role of developers in the age of AI",
     "byline": "From the bookmarks desk",
-    "body": "AI agents are making inroads into the world of finance, evolving trading strategies with minimal human oversight. These agents debate macroeconomic trends, rates, and commodities, continuously refining their approaches based on real-world outcomes.\n\nThe Darwinian approach to AI development is paying dividends in the financial sector, where agents learn which strategies work best, ensuring only the strong survive.",
-    "section": "Finance",
+    "body": "AI development is shifting towards an era where developers manage agents rather than writing code directly. This paradigm shift is akin to commanding a fleet of AIs, requiring new interfaces and management tools.",
+    "section": "Technology",
     "column": "sidebar",
     "sources": [
-      "@Chris_Worsey"
+      "@TukiFromKL"
     ],
     "embeds": [
       {
-        "bookmarkId": "2031821234795659717",
-        "pullQuote": "25 AI agents debate macro, rates, commodities, sectors, and single stocks daily. Every recommendation scored against real outcomes.",
+        "bookmarkId": "2031784108301472030",
+        "pullQuote": "Now he's saying don't write code at all. Just manage the agents that write it for you.",
         "afterParagraph": 0,
-        "author": "Chris_Worsey",
-        "authorName": "Chris Worsey",
-        "tweetUrl": "https://x.com/Chris_Worsey/status/2031821234795659717",
-        "imageUrl": null,
-        "likes": 3963,
-        "fullText": "I took the @karpathy autoresearch loop and pointed it at markets. \n\n25 AI agents debate macro, rates, commodities, sectors, and single stocks daily. Every recommendation scored against real outcomes. Worst agent by rolling Sharpe gets its prompt rewritten by the system. Keep or r"
+        "author": "TukiFromKL",
+        "authorName": "Tuki",
+        "tweetUrl": "https://x.com/TukiFromKL/status/2031784108301472030",
+        "imageUrl": "https://pbs.twimg.com/amplify_video_thumb/2031784043407122432/img/pKBvqhrr95nFvyq-.jpg",
+        "likes": 1695,
+        "fullText": "🚨Did you see what Karpathy just said? Stop everything and read this.\n\n3 years ago this man was teaching the world how to build neural networks from scratch.. Stanford lectures. YouTube tutorials.. \"Here's how to write a GPT from zero.\"\n\n> Now he's saying don't write code at all."
       }
     ]
   },
   {
     "headline": "What We're Bookmarking",
-    "subhead": "A snapshot of the web's latest innovations",
+    "subhead": "Exploring the overlooked gems in tech innovation.",
     "byline": "From the bookmarks desk",
-    "body": "From the GUI design in classic anime to the latest in brand design, this week's bookmarks capture a wide array of digital creativity. @stainfool highlights the intricate GUI design in Evangelion, a nod to the power of visual storytelling.\n\nMeanwhile, @jeffinvenice shares glimpses of brand explorations for OpenAI's agent emergence team, hinting at the evolving landscape of AI branding.\n\nLooking at the future of business, @meta_alchemist praises Paperclip as a game-changing orchestration tool for agent-led companies. Finally, a prediction from @kelin_online suggests a resurgence in generative logo systems, as designers can now easily 'vibecode' their creations.",
+    "body": "Design enthusiasts are buzzing about 'GUI design in Evangelion,' which offers a retro-futuristic perspective on interface design. Meanwhile, 'Defuddle' aims to simplify web browsing by stripping pages down to their core content, enhancing user focus.\n\nIn the entrepreneurial space, the 'General Intelligence Fellowship' presents a novel approach to funding startups, offering financial support to those willing to launch new ventures. And in a nod to innovation in communication, Jack Butcher has open-sourced his writing style, inviting AI to emulate his voice in text generation.",
     "section": "BRIEFING",
     "column": "sidebar",
     "sources": [
       "@stainfool",
-      "@jeffinvenice",
-      "@meta_alchemist",
-      "@kelin_online"
+      "@kepano",
+      "@intelligenceco",
+      "@jackbutcher"
     ],
     "embeds": [
       {
@@ -154,49 +154,49 @@
         "fullText": "GUI design in Evangelion https://t.co/FlGXEOdhf6"
       },
       {
-        "bookmarkId": "2029635499854589971",
-        "pullQuote": "Can't share much of the product work we are doing for OpenAI, but can share some brand explorations for their agent emergence team.",
+        "bookmarkId": "2028849157847617786",
+        "pullQuote": "Defuddle now has a website!",
+        "afterParagraph": 0,
+        "author": "kepano",
+        "authorName": "kepano",
+        "tweetUrl": "https://x.com/kepano/status/2028849157847617786",
+        "imageUrl": "https://pbs.twimg.com/amplify_video_thumb/2028847498341875712/img/RDhGPwr3zBOXYK59.jpg",
+        "likes": 2173,
+        "fullText": "Defuddle now has a website!\n\nThis means you can use Defuddle anywhere to get the main content of a page in Markdown format. \n\nYou can simply add \"defuddle.md\" before any URL, use it via curl, Skills, CLI, or add it to your app via NPM.\nhttps://t.co/AXwXCvRtgI https://t.co/zCAP2uy"
+      },
+      {
+        "bookmarkId": "2033573530630025259",
+        "pullQuote": "Introducing the General Intelligence Fellowship - get $1000 up front and $100/day in credits by starting a real company.",
         "afterParagraph": 1,
-        "author": "jeffinvenice",
-        "authorName": "Jeff",
-        "tweetUrl": "https://x.com/jeffinvenice/status/2029635499854589971",
-        "imageUrl": "https://pbs.twimg.com/media/HCq2m0bbAAAbZHU.jpg",
-        "likes": 806,
-        "fullText": "Can't share much of the product work we are doing for OpenAI, but can share some brand explorations for their agent emergence team. Some WIP. https://t.co/qXIakw7jUK"
+        "author": "intelligenceco",
+        "authorName": "General Intelligence Company",
+        "tweetUrl": "https://x.com/intelligenceco/status/2033573530630025259",
+        "imageUrl": "https://pbs.twimg.com/media/HDivUaAWwAEo49u.png",
+        "likes": 2392,
+        "fullText": "Introducing the General Intelligence Fellowship - get $1000 up front and $100/day in credits by starting a real company. \n\nMore details below 🌻 https://t.co/wHGAPXAlVN"
       },
       {
-        "bookmarkId": "2034380156630917257",
-        "pullQuote": "examine my digital ant colony 🐜",
-        "afterParagraph": 2,
-        "author": "baothiento",
-        "authorName": "bao to ᝰ.ᐟ",
-        "tweetUrl": "https://x.com/baothiento/status/2034380156630917257",
-        "imageUrl": "https://pbs.twimg.com/amplify_video_thumb/2034380015236734977/img/D_cjNVzHkH9XZrlI.jpg",
-        "likes": 718,
-        "fullText": "examine my digital ant colony 🐜 https://t.co/92DgxiMWvA"
-      },
-      {
-        "bookmarkId": "2035395260625367078",
-        "pullQuote": "prediction: resurgence in generative logo systems now that brand designers can easily vibecode them",
-        "afterParagraph": 3,
-        "author": "kelin_online",
-        "authorName": "kelin",
-        "tweetUrl": "https://x.com/kelin_online/status/2035395260625367078",
-        "imageUrl": "https://pbs.twimg.com/media/HD8tM6iaUAAnFAA.jpg",
-        "likes": 1516,
-        "fullText": "prediction: resurgence in generative logo systems now that brand designers can easily vibecode them https://t.co/0wpNbouPkS"
+        "bookmarkId": "2030342223515079104",
+        "pullQuote": "I open-sourced my writing voice.",
+        "afterParagraph": 1,
+        "author": "jackbutcher",
+        "authorName": "jack",
+        "tweetUrl": "https://x.com/jackbutcher/status/2030342223515079104",
+        "imageUrl": null,
+        "likes": 1362,
+        "fullText": "I open-sourced my writing voice.\n\n50,000 tweets distilled into one file. Drop it into any AI and it writes like me.\n\nhttps://t.co/JByG4UonpS"
       }
     ]
   },
   {
-    "headline": "The Number: 630",
-    "subhead": "Lines of code in Karpathy's autoresearch project",
+    "headline": "The Number",
+    "subhead": "Breaking down significant figures in AI development.",
     "byline": "From the bookmarks desk",
-    "body": "Karpathy's autoresearch project is distilled into just 630 lines of code, illustrating the power of minimalistic design in AI development.",
+    "body": "19%: The performance increase achieved by an AI agent when optimizing a model's quality score overnight, as shared by Tobi Lutke.",
     "section": "DATA",
     "column": "sidebar",
     "sources": [
-      "@karpathy"
+      "@tobi"
     ],
     "embeds": []
   }

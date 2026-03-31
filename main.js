@@ -7,9 +7,9 @@ import stories from './stories.json'
 
 // These MUST match the CSS in style.css exactly
 const FONTS = {
-  lead:      { font: '14.5px "Libre Baskerville", serif', lineHeight: 23, cols: 2, cssClass: 'body-lead' },
+  lead:      { font: '14.5px "Libre Baskerville", serif', lineHeight: 23, cols: 3, cssClass: 'body-lead' },
   secondary: { font: '13.5px "Libre Baskerville", serif', lineHeight: 21, cols: 2, cssClass: 'body-secondary' },
-  tertiary:  { font: '13px "Libre Baskerville", serif', lineHeight: 20, cols: 1, cssClass: 'body-tertiary' },
+  tertiary:  { font: '13px "Libre Baskerville", serif', lineHeight: 20, cols: 2, cssClass: 'body-tertiary' },
   sidebar:   { font: '12px "Libre Baskerville", serif', lineHeight: 18, cols: 1, cssClass: 'body-sidebar' },
 }
 
@@ -19,8 +19,7 @@ const MIN_COL_WIDTH = 200
 function getColCount(desiredCols, availableWidth) {
   let cols = desiredCols
   while (cols > 1) {
-    const gaps = (cols - 1) * COL_GAP
-    if ((availableWidth - gaps) / cols >= MIN_COL_WIDTH) break
+    if ((availableWidth - (cols - 1) * COL_GAP) / cols >= MIN_COL_WIDTH) break
     cols--
   }
   return cols
@@ -39,6 +38,11 @@ function el(tag, cls, text) {
   return e
 }
 
+function formatNum(n) {
+  if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k'
+  return String(n)
+}
+
 // ── Masthead ──
 
 function buildMasthead() {
@@ -55,7 +59,7 @@ function buildMasthead() {
   return mast
 }
 
-// ── Embed card (inline tweet quote with image) ──
+// ── Embed card ──
 
 function buildEmbed(embed) {
   const card = el('a', 'embed-card')
@@ -63,7 +67,6 @@ function buildEmbed(embed) {
   card.target = '_blank'
   card.rel = 'noopener'
 
-  // If there's an image, show it
   if (embed.imageUrl) {
     const imgWrap = el('div', 'embed-image')
     const img = document.createElement('img')
@@ -75,31 +78,19 @@ function buildEmbed(embed) {
   }
 
   const body = el('div', 'embed-body')
+  body.appendChild(el('blockquote', 'embed-quote', embed.pullQuote))
 
-  // Pull quote
-  const quote = el('blockquote', 'embed-quote', embed.pullQuote)
-  body.appendChild(quote)
-
-  // Attribution line
   const attr = el('div', 'embed-attr')
-  const name = el('span', 'embed-author', embed.authorName)
-  const handle = el('span', 'embed-handle', `@${embed.author}`)
-  const likes = el('span', 'embed-likes', `${formatNum(embed.likes)} \u2665`)
-  attr.appendChild(name)
-  attr.appendChild(handle)
-  attr.appendChild(likes)
+  attr.appendChild(el('span', 'embed-author', embed.authorName))
+  attr.appendChild(el('span', 'embed-handle', `@${embed.author}`))
+  attr.appendChild(el('span', 'embed-likes', `${formatNum(embed.likes)} \u2665`))
   body.appendChild(attr)
 
   card.appendChild(body)
   return card
 }
 
-function formatNum(n) {
-  if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k'
-  return String(n)
-}
-
-// ── Pretext multi-column body (for stories without embeds) ──
+// ── Pretext multi-column body ──
 
 function renderMultiColBody(container, story, config) {
   const availableWidth = container.offsetWidth
@@ -112,11 +103,11 @@ function renderMultiColBody(container, story, config) {
     container.innerHTML = ''
     for (let pi = 0; pi < paragraphs.length; pi++) {
       const p = el('p', `pretext-justified ${config.cssClass}`)
-      if (pi > 0) p.style.textIndent = '1.5em'
       if (story.column === 'lead' && pi === 0) {
         p.appendChild(el('span', 'drop-cap', paragraphs[pi][0]))
         p.appendChild(document.createTextNode(paragraphs[pi].slice(1)))
       } else {
+        if (pi > 0) p.style.textIndent = '1.5em'
         p.textContent = paragraphs[pi]
       }
       container.appendChild(p)
@@ -203,12 +194,14 @@ function renderMultiColBody(container, story, config) {
   container.appendChild(wrapper)
 }
 
-// ── Build story with interleaved embeds ──
+// ── Build story ──
+// Body text always in Pretext columns.
+// Embeds shown as a visual strip below the body (not inline).
+// For sidebars: embeds go inline since there's only 1 column anyway.
 
 function buildStory(story) {
   const article = el('article', 'story')
   const embeds = story.embeds || []
-  const hasEmbeds = embeds.length > 0
 
   if (story.section) article.appendChild(el('div', 'story-section', story.section))
   article.appendChild(el('h2', `story-headline ${story.column}`, story.headline))
@@ -216,36 +209,31 @@ function buildStory(story) {
   if (story.byline) article.appendChild(el('div', 'story-byline', story.byline))
   article.appendChild(el('div', 'story-rule'))
 
-  // Hero image: use the first embed's image if it has one (for lead/secondary)
+  // Hero image from first embed with an image (lead/secondary only)
+  let heroEmbed = null
   if ((story.column === 'lead' || story.column === 'secondary') && embeds.length > 0) {
-    const heroEmbed = embeds.find(e => e.imageUrl)
+    heroEmbed = embeds.find(e => e.imageUrl)
     if (heroEmbed) {
       const figure = el('figure', `story-image story-image-${story.column}`)
       const img = document.createElement('img')
       img.src = heroEmbed.imageUrl
-      img.alt = heroEmbed.pullQuote || ''
+      img.alt = ''
       img.loading = 'lazy'
       figure.appendChild(img)
-      const cap = el('figcaption', 'story-image-caption')
-      cap.textContent = `${heroEmbed.authorName} (@${heroEmbed.author})`
-      figure.appendChild(cap)
+      figure.appendChild(el('figcaption', 'story-image-caption',
+        `${heroEmbed.authorName} (@${heroEmbed.author})`))
       article.appendChild(figure)
     }
   }
 
-  if (hasEmbeds) {
-    // Render body with interleaved embeds (single-column flow)
-    const config = FONTS[story.column] || FONTS.sidebar
-    const paragraphs = story.body.split('\n\n').map(p => p.trim()).filter(Boolean)
+  // Body text in Pretext columns
+  const config = FONTS[story.column] || FONTS.sidebar
 
-    // Build embed index: afterParagraph -> [embeds]
+  if (story.column === 'sidebar') {
+    // Sidebar: single-column body with inline embeds
+    const paragraphs = story.body.split('\n\n').map(p => p.trim()).filter(Boolean)
     const embedsByPara = {}
     for (const emb of embeds) {
-      // Skip the hero embed (already shown as main image)
-      if (story.column === 'lead' || story.column === 'secondary') {
-        const heroEmbed = embeds.find(e => e.imageUrl)
-        if (emb === heroEmbed && emb.afterParagraph === 0) continue
-      }
       const key = emb.afterParagraph ?? 0
       if (!embedsByPara[key]) embedsByPara[key] = []
       embedsByPara[key].push(emb)
@@ -253,43 +241,37 @@ function buildStory(story) {
 
     for (let pi = 0; pi < paragraphs.length; pi++) {
       const p = el('p', `pretext-justified ${config.cssClass}`)
-      if (story.column === 'lead' && pi === 0) {
-        p.appendChild(el('span', 'drop-cap', paragraphs[pi][0]))
-        p.appendChild(document.createTextNode(paragraphs[pi].slice(1)))
-      } else if (pi > 0) {
-        p.style.textIndent = '1.5em'
-        p.textContent = paragraphs[pi]
-      } else {
-        p.textContent = paragraphs[pi]
-      }
+      if (pi > 0) p.style.textIndent = '1.5em'
+      p.textContent = paragraphs[pi]
       article.appendChild(p)
 
-      // Insert embeds after this paragraph
       if (embedsByPara[pi]) {
         for (const emb of embedsByPara[pi]) {
           article.appendChild(buildEmbed(emb))
         }
       }
     }
-
-    // Any embeds after the last paragraph
-    const maxPara = paragraphs.length
-    for (let i = maxPara; i < maxPara + 10; i++) {
-      if (embedsByPara[i]) {
-        for (const emb of embedsByPara[i]) {
-          article.appendChild(buildEmbed(emb))
-        }
-      }
-    }
-
     return { article, bodyEl: null }
   }
 
-  // No embeds: use multi-column Pretext layout
+  // Non-sidebar: multi-column body, then embed strip below
   const bodyEl = el('div', 'story-text-container')
-  const config = FONTS[story.column] || FONTS.sidebar
   bodyEl._lazyRender = () => renderMultiColBody(bodyEl, story, config)
   article.appendChild(bodyEl)
+
+  // Embed strip — grid of embeds below the body
+  // Filter out embeds that are just URLs with no real quote or image
+  const nonHeroEmbeds = embeds.filter(e =>
+    e !== heroEmbed && (e.imageUrl || (e.pullQuote && !e.pullQuote.startsWith('http')))
+  )
+  if (nonHeroEmbeds.length > 0) {
+    const strip = el('div', `embed-strip embed-strip-${nonHeroEmbeds.length}`)
+    for (const emb of nonHeroEmbeds) {
+      strip.appendChild(buildEmbed(emb))
+    }
+    article.appendChild(strip)
+  }
+
   return { article, bodyEl }
 }
 

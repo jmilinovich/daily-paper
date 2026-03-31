@@ -106,6 +106,8 @@ CRITICAL RULES:
 - NEVER repeat the same theme or quote across stories. Each story must cover distinct ground.
 - Prefer bookmarks marked [HAS IMAGE] for embeds — images make the paper visual.
 - Pull quotes should be the punchiest 1-2 sentences, not bland summaries.
+- NEVER use a bookmark whose text is just a URL (e.g. "https://t.co/...") — these have no quotable content.
+- Every pullQuote must be actual human-written text, never a URL.
 
 EMBED FORMAT — each embed in the "embeds" array is:
 {
