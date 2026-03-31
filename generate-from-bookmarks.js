@@ -101,6 +101,12 @@ STRUCTURE:
 5. SIDEBAR "What We're Bookmarking" (column: "sidebar", section: "BRIEFING") — Flowing prose covering 4-5 bookmarks that didn't fit elsewhere. 3-4 embeds.
 6. SIDEBAR "The Number" (column: "sidebar", section: "DATA") — One striking number from the bookmarks. 0-1 embed.
 
+CRITICAL RULES:
+- NEVER use the same bookmark ID in more than one story. Each bookmark can only appear once across all stories.
+- NEVER repeat the same theme or quote across stories. Each story must cover distinct ground.
+- Prefer bookmarks marked [HAS IMAGE] for embeds — images make the paper visual.
+- Pull quotes should be the punchiest 1-2 sentences, not bland summaries.
+
 EMBED FORMAT — each embed in the "embeds" array is:
 {
   "bookmarkId": "[the ID from the bookmark]",
