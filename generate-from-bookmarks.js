@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Reads x-bookmarks.jsonl, clusters by topic via OpenAI, writes stories.json
-// Stories include embedded quotes, tweet links, and images from the actual bookmarks
+// Reads x-bookmarks.jsonl, clusters by topic via GPT-4o, writes stories.json
+// Output: exactly 4 stories matching the clean schema (no embeds, no afterParagraph)
 
 import { readFileSync, writeFileSync } from 'fs'
 import { homedir } from 'os'
@@ -25,39 +25,44 @@ const bookmarks = []
 for (const line of lines) {
   try {
     const d = JSON.parse(line)
-    const dt_str = d.createdAt
-    let dt
-    try {
-      dt = new Date(dt_str).getTime()
-    } catch {
-      continue
-    }
-    if (dt > cutoff && d.text && d.text.length > 20) {
-      const media = d.media || []
-      const imageUrl = media.find(m => m.type === 'photo')?.url
-        || media.find(m => m.type === 'video')?.url  // video thumbnail
-        || media.find(m => m.type === 'animated_gif')?.url
-        || null
+    const dt = new Date(d.createdAt).getTime()
+    if (isNaN(dt) || dt < cutoff) continue
+    if (!d.text || d.text.length < 20) continue
 
-      bookmarks.push({
-        id: d.id,
-        author: d.author?.username || '?',
-        authorName: d.author?.name || d.author?.username || '?',
-        text: d.text.slice(0, 600),
-        likes: d.likeCount || 0,
-        retweets: d.retweetCount || 0,
-        date: d.createdAt,
-        url: d.url || `https://x.com/${d.author?.username}/status/${d.id}`,
-        imageUrl,
-        quotedText: d.quotedTweet?.text?.slice(0, 300) || null,
-      })
+    // Skip bookmarks that are just a URL with no real content
+    const stripped = d.text.replace(/https?:\/\/\S+/g, '').trim()
+    if (stripped.length < 10) continue
+
+    const media = d.media || []
+
+    // Image selection: prefer photos, skip video thumbnails
+    let imageUrl = null
+    const photo = media.find(m => m.type === 'photo' && m.url && !m.url.includes('amplify_video_thumb'))
+    if (photo) {
+      imageUrl = photo.url
+    } else {
+      // Fall back to other media but still skip amplify_video_thumb
+      const other = media.find(m => m.url && !m.url.includes('amplify_video_thumb'))
+      if (other) imageUrl = other.url
     }
+
+    bookmarks.push({
+      id: d.id,
+      author: d.author?.username || '?',
+      authorName: d.author?.name || d.author?.username || '?',
+      text: d.text.slice(0, 600),
+      likes: d.likeCount || 0,
+      retweets: d.retweetCount || 0,
+      date: d.createdAt,
+      url: d.url || `https://x.com/${d.author?.username}/status/${d.id}`,
+      imageUrl,
+    })
   } catch {}
 }
 
 bookmarks.sort((a, b) => b.likes - a.likes)
 
-// Deduplicate bookmarks sharing the same media (e.g. same video retweeted by multiple people)
+// Deduplicate by media URL
 const seenMedia = new Set()
 const deduped = []
 for (const b of bookmarks) {
@@ -73,74 +78,74 @@ console.log(`Found ${bookmarks.length} bookmarks in last ${DAYS} days, using top
 // -- Build bookmark reference for the LLM --
 
 const bookmarkRef = top.map((b, i) => {
-  let entry = `[${i + 1}] @${b.author} "${b.authorName}" (${b.likes}\u2665) [ID:${b.id}]: ${b.text}`
-  if (b.imageUrl) entry += `\n  [HAS IMAGE]`
-  if (b.quotedText) entry += `\n  QT: ${b.quotedText}`
+  let entry = `[${i + 1}] @${b.author} "${b.authorName}" (${b.likes}♥) — ${b.text}`
+  if (b.imageUrl) entry += `\n    IMAGE: ${b.imageUrl}`
+  entry += `\n    URL: ${b.url}`
   return entry
 }).join('\n\n')
 
-// -- Build lookup map --
-const bookmarkMap = {}
-for (const b of top) {
-  bookmarkMap[b.id] = b
-}
+// -- Prompt --
 
-const prompt = `You are a sharp tech reporter writing for a personal broadsheet newspaper. Your beat: the X/Twitter bookmarks of a tech executive. Your job is to find the stories in the noise — connect dots, identify trends, and write pieces that feel like insider dispatches.
+const prompt = `You are a sharp, opinionated tech reporter writing for a personal broadsheet newspaper. Your beat: the X/Twitter bookmarks of a tech executive. Find the stories in the noise — connect dots, identify trends, write insider dispatches.
 
-BOOKMARKS (sorted by engagement):
+BOOKMARKS (sorted by engagement, most popular first):
 ${bookmarkRef}
 
-Write a JSON array of exactly 6 stories. Each story MUST include an "embeds" array — these are direct references to specific bookmarks that should appear as visual quotes/cards within the story. The embeds make the paper feel alive and sourced.
+Write a JSON array of EXACTLY 4 stories with this structure:
 
-STRUCTURE:
+1. LEAD STORY (column: "lead", section: pick from TECHNOLOGY/BUSINESS/CULTURE/SCIENCE)
+   - 5-7 paragraphs of rich, analytical prose
+   - MUST have heroImage set to one of the IMAGE URLs from the bookmarks used (pick the best photo)
+   - MUST have heroCaption (describe the image + credit @handle)
+   - MUST have pullQuote (punchiest 1-2 sentence excerpt from a tweet, with attribution)
+   - MUST have 2-5 sources
 
-1. LEAD (column: "lead") — 5-7 paragraphs, the biggest trend. MUST have 3-4 embeds.
-2. SECONDARY (column: "secondary") — 3-5 paragraphs. 2-3 embeds.
-3. TERTIARY (column: "tertiary") — 3-4 paragraphs. 1-2 embeds.
-4. SIDEBAR (column: "sidebar") — 1-2 paragraphs, a tight observation. 1 embed.
-5. SIDEBAR "What We're Bookmarking" (column: "sidebar", section: "BRIEFING") — Flowing prose covering 4-5 bookmarks that didn't fit elsewhere. 3-4 embeds.
-6. SIDEBAR "The Number" (column: "sidebar", section: "DATA") — One striking number from the bookmarks. 0-1 embed.
+2. SECONDARY STORY (column: "secondary", section: pick appropriately)
+   - 3-4 paragraphs
+   - heroImage optional but preferred if a good photo is available
+   - MUST have pullQuote
+   - MUST have 2-5 sources
 
-CRITICAL RULES:
-- NEVER use the same bookmark ID in more than one story. Each bookmark can only appear once across all stories.
-- NEVER repeat the same theme or quote across stories. Each story must cover distinct ground.
-- Prefer bookmarks marked [HAS IMAGE] for embeds — images make the paper visual.
-- Pull quotes should be the punchiest 1-2 sentences, not bland summaries.
-- NEVER use a bookmark whose text is just a URL (e.g. "https://t.co/...") — these have no quotable content.
-- Every pullQuote must be actual human-written text, never a URL.
+3. BRIEFING SIDEBAR (column: "sidebar", section: "BRIEFING", headline: something like "What We're Bookmarking")
+   - Flowing prose covering 4-5 bookmarks that didn't fit the main stories
+   - 2-3 paragraphs, weaving multiple items together
+   - No pullQuote required
+   - sources: list all handles covered
 
-EMBED FORMAT — each embed in the "embeds" array is:
+4. DATA SIDEBAR (column: "sidebar", section: "DATA", headline: "The Number")
+   - 1-2 paragraphs about one striking statistic or number from the bookmarks
+   - No pullQuote required
+   - sources: 1-2 handles
+
+SCHEMA for each story:
 {
-  "bookmarkId": "[the ID from the bookmark]",
-  "pullQuote": "[a punchy 1-2 sentence excerpt from the tweet to display as a pull quote]",
-  "afterParagraph": [0-based index of which paragraph the embed appears after]
+  "headline": "Declarative Punchy Headline",
+  "subhead": "One-sentence elaboration with context",
+  "byline": "From the bookmarks desk",
+  "body": "paragraph 1...\\n\\nparagraph 2...",
+  "section": "TECHNOLOGY",
+  "column": "lead|secondary|sidebar",
+  "heroImage": "https://pbs.twimg.com/..." or null,
+  "heroCaption": "Description. @handle" or null,
+  "pullQuote": {"text": "Actual quoted words.", "attribution": "@handle"} or null,
+  "sources": [{"handle": "karpathy", "url": "https://x.com/karpathy/status/123"}]
 }
 
-WRITING RULES:
-- Write like the NYT tech section meets The Economist. Authoritative, witty, opinionated.
-- Lead with insights, not attributions. Bad: "@karpathy shared..." Good: "The autoresearch paradigm crystallized this month when Karpathy packaged his loop into a standalone repo..."
-- Weave @handles naturally into the narrative
-- Headlines: declarative and punchy. "Agents Learn to Research Themselves" not "The Rise of AI Agents"
-- No emoji, no markdown, no bullet points in story bodies
-- Paragraph breaks as \\n\\n in JSON strings
-- Pick embeds that are the most visual, quotable, or high-engagement
-- For the BRIEFING sidebar, each mentioned bookmark should be an embed
+CRITICAL RULES:
+- NEVER reuse the same bookmark across stories. Each bookmark appears in at most one story.
+- NEVER reuse the same media URL across stories.
+- heroImage must be an actual IMAGE URL from the bookmarks (starting with https://pbs.twimg.com/ or similar). NEVER invent URLs.
+- pullQuote.text must be actual human words from a tweet. Never a URL. Never invented.
+- Lead MUST have a heroImage. If no bookmark has a good image, use the best available.
+- Skip any bookmark whose text is just a URL.
+- Headlines are declarative and punchy: "Agents Learn to Research Themselves" not "The Rise of AI Agents"
+- Lead with insights, not attributions. Bad: "@karpathy shared..." Good: "The autoresearch paradigm crystallized when..."
+- Weave @handles naturally into sentences
+- No emoji, no markdown, no bullet points in body text
+- Write at NYT/Economist quality — authoritative, witty, precise
+- sources array: each entry has "handle" (no @) and "url" (the tweet URL)
 
-Output ONLY valid JSON, no fences:
-[
-  {
-    "headline": "...",
-    "subhead": "...",
-    "byline": "From the bookmarks desk",
-    "body": "...",
-    "section": "...",
-    "column": "lead|secondary|tertiary|sidebar",
-    "sources": ["@handle1"],
-    "embeds": [
-      {"bookmarkId": "...", "pullQuote": "...", "afterParagraph": 0}
-    ]
-  }
-]`
+Output ONLY valid JSON. No markdown fences, no commentary.`
 
 async function generate() {
   console.log('Generating stories via GPT-4o...')
@@ -170,36 +175,52 @@ async function generate() {
 
   const stories = JSON.parse(content)
 
-  // Hydrate embeds with actual bookmark data (images, URLs, author info)
+  // -- Validate output --
+  if (!Array.isArray(stories) || stories.length !== 4) {
+    console.error(`Expected 4 stories, got ${stories?.length}`)
+    process.exit(1)
+  }
+
+  const requiredFields = ['headline', 'subhead', 'byline', 'body', 'section', 'column', 'sources']
   for (const story of stories) {
-    if (!story.embeds) story.embeds = []
-    story.embeds = story.embeds.map(embed => {
-      const bm = bookmarkMap[embed.bookmarkId]
-      if (!bm) return null
-      return {
-        ...embed,
-        author: bm.author,
-        authorName: bm.authorName,
-        tweetUrl: bm.url,
-        imageUrl: bm.imageUrl,
-        likes: bm.likes,
-        fullText: bm.text.slice(0, 280),
+    for (const field of requiredFields) {
+      if (!(field in story)) {
+        console.error(`Story "${story.headline}" missing field: ${field}`)
       }
-    }).filter(Boolean)
+    }
+    // Ensure nullable fields exist even if null
+    if (!('heroImage' in story)) story.heroImage = null
+    if (!('heroCaption' in story)) story.heroCaption = null
+    if (!('pullQuote' in story)) story.pullQuote = null
+
+    // Normalize sources to {handle, url} format
+    if (Array.isArray(story.sources)) {
+      story.sources = story.sources.map(s => {
+        if (typeof s === 'string') {
+          const handle = s.replace(/^@/, '')
+          return { handle, url: `https://x.com/${handle}` }
+        }
+        if (s.handle) s.handle = s.handle.replace(/^@/, '')
+        return s
+      })
+    }
+  }
+
+  // Validate lead has heroImage
+  const lead = stories.find(s => s.column === 'lead')
+  if (lead && !lead.heroImage) {
+    console.warn('WARNING: Lead story has no heroImage')
   }
 
   writeFileSync(STORIES_PATH, JSON.stringify(stories, null, 2) + '\n')
   console.log(`Wrote ${stories.length} stories to stories.json`)
 
-  let totalEmbeds = 0
-  let embedsWithImages = 0
   for (const s of stories) {
-    const imgs = s.embeds.filter(e => e.imageUrl).length
-    totalEmbeds += s.embeds.length
-    embedsWithImages += imgs
-    console.log(`  [${s.column}] ${s.headline} (${s.embeds.length} embeds, ${imgs} with images)`)
+    const srcCount = s.sources?.length || 0
+    const hasImage = s.heroImage ? '🖼' : '  '
+    const hasPQ = s.pullQuote ? 'PQ' : '  '
+    console.log(`  [${s.column.padEnd(9)}] ${hasImage} ${hasPQ} ${s.headline} (${srcCount} sources)`)
   }
-  console.log(`\nTotal: ${totalEmbeds} embeds, ${embedsWithImages} with images`)
 }
 
 generate().catch(e => {
