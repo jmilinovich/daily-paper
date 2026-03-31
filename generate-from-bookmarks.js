@@ -56,7 +56,17 @@ for (const line of lines) {
 }
 
 bookmarks.sort((a, b) => b.likes - a.likes)
-const top = bookmarks.slice(0, 40)
+
+// Deduplicate bookmarks sharing the same media (e.g. same video retweeted by multiple people)
+const seenMedia = new Set()
+const deduped = []
+for (const b of bookmarks) {
+  if (b.imageUrl && seenMedia.has(b.imageUrl)) continue
+  if (b.imageUrl) seenMedia.add(b.imageUrl)
+  deduped.push(b)
+}
+
+const top = deduped.slice(0, 40)
 
 console.log(`Found ${bookmarks.length} bookmarks in last ${DAYS} days, using top ${top.length}`)
 
