@@ -153,7 +153,7 @@ Typography: [Playfair Display](https://fonts.google.com/specimen/Playfair+Displa
 ## Credits
 
 - [Cheng Lou](https://x.com/_chenglou) for Pretext — the library that makes this possible
-- [Sagar Siwach](https://x.com/SagarSiwach14) whose newspaper demo inspired this project
+- [Sagar Siwach's newspaper demo](https://x.com/SagarSiwach14/status/2038588654625722876) that inspired this project
 - Built with [Claude Code](https://claude.ai/code)
 
 ## License
