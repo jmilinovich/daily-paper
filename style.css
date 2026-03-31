@@ -295,13 +295,14 @@ body {
 
 .embed-card {
   display: block;
-  margin: 16px 0;
-  background: rgba(0,0,0,0.025);
+  margin: 12px 0;
   border-left: 3px solid #1a1a1a;
   text-decoration: none;
   color: inherit;
   transition: background 0.15s;
   overflow: hidden;
+  padding: 8px 10px;
+  background: rgba(0,0,0,0.02);
 }
 
 .embed-card:hover {
@@ -310,8 +311,9 @@ body {
 
 .embed-image {
   width: 100%;
-  max-height: 240px;
+  max-height: 220px;
   overflow: hidden;
+  margin-bottom: 6px;
 }
 
 .embed-image img {
@@ -323,25 +325,25 @@ body {
 }
 
 .embed-body {
-  padding: 12px 14px;
+  padding: 0;
 }
 
 .embed-quote {
-  font-family: 'Libre Baskerville', serif;
+  font-family: 'Playfair Display', serif;
   font-style: italic;
-  font-size: 13px;
-  line-height: 1.45;
-  color: #333;
+  font-size: 15.5px;
+  line-height: 1.35;
+  color: #2a2a2a;
   margin: 0;
 }
 
 .embed-attr {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-top: 8px;
+  gap: 6px;
+  margin-top: 4px;
   font-family: 'Inconsolata', monospace;
-  font-size: 10px;
+  font-size: 11px;
   color: #999;
 }
 
