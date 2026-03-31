@@ -1,0 +1,263 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #d4c9b8;
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+#paper {
+  background: #f5f0e8;
+  width: 1100px;
+  max-width: 100%;
+  padding: 48px 56px 36px;
+  box-shadow:
+    0 1px 4px rgba(0,0,0,0.15),
+    0 6px 20px rgba(0,0,0,0.08),
+    inset 0 0 100px rgba(0,0,0,0.02);
+  position: relative;
+}
+
+/* subtle paper texture */
+#paper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='4' height='4' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='4' height='4' fill='%23000' opacity='0.015'/%3E%3Crect x='1' y='1' width='1' height='1' fill='%23000' opacity='0.01'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* ── Masthead ── */
+
+.masthead {
+  text-align: center;
+  padding-bottom: 12px;
+  margin-bottom: 0;
+  border-bottom: 3px solid #1a1a1a;
+  position: relative;
+}
+
+.masthead::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #1a1a1a;
+}
+
+.masthead-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: 64px;
+  letter-spacing: 10px;
+  text-transform: uppercase;
+  color: #1a1a1a;
+  line-height: 1;
+}
+
+.masthead-subtitle {
+  font-family: 'Libre Baskerville', serif;
+  font-style: italic;
+  font-size: 11.5px;
+  color: #777;
+  margin-top: 4px;
+  letter-spacing: 0.5px;
+}
+
+.masthead-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: 'Libre Baskerville', serif;
+  font-size: 10.5px;
+  color: #888;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #999;
+}
+
+.masthead-rule .dot { color: #bbb; }
+
+/* ── Dividers ── */
+
+.section-divider {
+  height: 1px;
+  background: #c8c0b0;
+  margin: 16px 0;
+}
+
+.section-divider.thick {
+  height: 2px;
+  background: #1a1a1a;
+  margin: 12px 0;
+}
+
+/* ── Column rules ── */
+
+.col-rule-line {
+  width: 1px;
+  background: #c0b8a6;
+  align-self: stretch;
+  flex-shrink: 0;
+}
+
+/* ── Stories ── */
+
+.story { margin-bottom: 2px; }
+
+.story-section {
+  font-family: 'Inconsolata', monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: #aaa;
+  margin-bottom: 5px;
+}
+
+.story-headline {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  color: #1a1a1a;
+  line-height: 1.06;
+}
+
+.story-headline.lead {
+  font-size: 36px;
+  margin-bottom: 6px;
+}
+
+.story-headline.secondary {
+  font-size: 24px;
+  margin-bottom: 5px;
+}
+
+.story-headline.tertiary {
+  font-size: 21px;
+  margin-bottom: 4px;
+}
+
+.story-headline.sidebar {
+  font-size: 16px;
+  margin-bottom: 3px;
+}
+
+.story-subhead {
+  font-family: 'Libre Baskerville', serif;
+  font-style: italic;
+  color: #555;
+  line-height: 1.35;
+}
+
+.story-subhead.lead { font-size: 15px; margin-bottom: 6px; }
+.story-subhead.secondary { font-size: 13.5px; margin-bottom: 5px; }
+.story-subhead.tertiary { font-size: 12.5px; margin-bottom: 4px; }
+.story-subhead.sidebar { font-size: 11.5px; margin-bottom: 3px; }
+
+.story-byline {
+  font-family: 'Inconsolata', monospace;
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #bbb;
+  margin-bottom: 8px;
+}
+
+.story-rule {
+  height: 1px;
+  background: #c8c0b0;
+  margin-bottom: 10px;
+}
+
+/* ── Layout ── */
+
+.middle-row {
+  display: flex;
+  gap: 18px;
+}
+
+.middle-main { flex: 2; min-width: 0; }
+.middle-side { flex: 1; min-width: 0; }
+
+.columns-wrapper {
+  display: flex;
+  gap: 18px;
+}
+
+.text-column {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── Justified text ── */
+
+.pretext-justified {
+  font-family: 'Libre Baskerville', serif;
+  color: #2a2a2a;
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  margin-bottom: 0;
+  word-spacing: -0.5px;
+}
+
+.pretext-justified + .pretext-justified {
+  margin-top: 6px;
+}
+
+.pretext-justified.body-lead {
+  font-size: 14.5px;
+  line-height: 23px;
+}
+
+.pretext-justified.body-secondary {
+  font-size: 13.5px;
+  line-height: 21px;
+}
+
+.pretext-justified.body-tertiary {
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.pretext-justified.body-sidebar {
+  font-size: 12px;
+  line-height: 18px;
+}
+
+/* ── Drop cap ── */
+
+.drop-cap {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: 66px;
+  float: left;
+  line-height: 52px;
+  padding-right: 4px;
+  padding-top: 2px;
+  margin-bottom: -4px;
+  color: #1a1a1a;
+}
+
+/* ── Footer ── */
+
+.paper-footer {
+  text-align: center;
+  font-family: 'Inconsolata', monospace;
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #bbb;
+  padding-top: 8px;
+}
+
+.paper-footer em {
+  font-style: normal;
+  letter-spacing: 1px;
+}
